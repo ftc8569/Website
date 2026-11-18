@@ -25,7 +25,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           }
         }
       },
-      { threshold: 0.01, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0, rootMargin: "0px 0px 15% 0px" }
     )
     const attach = () => {
       document
@@ -49,7 +49,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       document
         .querySelectorAll("[data-reveal]:not(.is-visible)")
         .forEach((node) => {
-          if (node.getBoundingClientRect().top < window.innerHeight - 40) {
+          if (node.getBoundingClientRect().top < window.innerHeight * 1.15) {
             node.classList.add("is-visible")
             observer.unobserve(node)
           }

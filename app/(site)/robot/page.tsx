@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 /* The three Worlds tiles shown in full; the rest stay in the data file. */
 const WORLDS_FEATURED = [
   "Vectoring intake",
-  "FEA-optimised chassis",
+  "FEA-optimized chassis",
   "Ranking-point strategy"
 ]
 
@@ -94,7 +94,7 @@ export default function RobotPage() {
           <SectionHead
             eyebrow={`States robot · ${ROBOT_SEASON}`}
             title={robotName}
-            sub="Eight motors and six servos around a Geneva colour sorter. We modelled every part in CAD before anything was cut, then made it in the NCSSM FabLab."
+            sub="Eight motors and six servos around a Geneva color sorter. We modeled every part in CAD before anything was cut, then made it in the NCSSM FabLab."
           />
           <div className="spec" data-reveal>
             <div className="media media--square media--render spec-render">

@@ -46,7 +46,7 @@ function Logo({
 function MentorCard({ mentor, lead }: { mentor: Mentor; lead?: boolean }) {
   return (
     <figure className="person">
-      <div className="media media--square" data-sharpen>
+      <div className="media media--square">
         {mentor.src ? (
           <Image
             src={mentor.src}
@@ -101,7 +101,7 @@ export default function TeamView({ team }: { team: TeamData }) {
         <div className="wrap--media">
           <SectionHead
             title="Who backs us"
-            sub="Sponsors and grants pay for the program. These are the organisations behind it."
+            sub="Sponsors and grants pay for the program. These are the organizations behind it."
           />
           <div className="grid grid--3 logo-grid" data-reveal>
             {sponsors.map((logo) => (

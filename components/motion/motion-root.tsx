@@ -126,7 +126,7 @@ export default function MotionRoot() {
             )
           })
 
-        // Slide in from the timeline line.
+        // Slide in from the left.
         document.querySelectorAll<HTMLElement>("[data-slide]").forEach((el) => {
           if (inViewport(el)) return
           gsap.from(el, {
@@ -134,24 +134,6 @@ export default function MotionRoot() {
             opacity: 0,
             duration: 0.7,
             scrollTrigger: { trigger: el, start: "top 88%", once: true }
-          })
-        })
-
-        // Sequenced rows with self-drawing arrows.
-        document.querySelectorAll<HTMLElement>("[data-seq]").forEach((row) => {
-          const items = row.querySelectorAll("[data-seq-item]")
-          const arrows = row.querySelectorAll("[data-arrow]")
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: row, start: "top 85%", once: true }
-          })
-          items.forEach((item, index) => {
-            if (index > 0 && arrows[index - 1])
-              tl.from(
-                arrows[index - 1],
-                { scaleX: 0, transformOrigin: "left", duration: 0.4 },
-                ">-0.2"
-              )
-            tl.from(item, { opacity: 0, y: 24, duration: 0.6 }, ">-0.1")
           })
         })
 
@@ -169,76 +151,6 @@ export default function MotionRoot() {
               onToggle: (self) => (self.isActive ? tween.play() : tween.pause())
             })
           })
-
-        // Blur to sharp.
-        document
-          .querySelectorAll<HTMLElement>("[data-sharpen]")
-          .forEach((el) => {
-            if (inViewport(el)) return
-            gsap.from(el, {
-              filter: "blur(12px)",
-              opacity: 0.4,
-              duration: 0.9,
-              clearProps: "filter",
-              scrollTrigger: { trigger: el, start: "top 92%", once: true }
-            })
-          })
-
-        // SVG strokes draw themselves.
-        document.querySelectorAll<SVGElement>("[data-draw]").forEach((svg) => {
-          const paths = svg.querySelectorAll<SVGGeometryElement>(
-            "path, line, rect, circle, polyline"
-          )
-          paths.forEach((path) => {
-            const length = Math.ceil(path.getTotalLength?.() ?? 400)
-            path.style.strokeDasharray = `${length}`
-            path.style.strokeDashoffset = `${length}`
-          })
-          gsap.to(paths, {
-            strokeDashoffset: 0,
-            duration: 0.9,
-            stagger: 0.12,
-            ease: "power2.inOut",
-            scrollTrigger: { trigger: svg, start: "top 80%", once: true }
-          })
-          svg.querySelectorAll("[data-draw-label]").forEach((label) =>
-            gsap.from(label, {
-              opacity: 0,
-              duration: 0.5,
-              delay: 0.4,
-              scrollTrigger: { trigger: svg, start: "top 80%", once: true }
-            })
-          )
-        })
-
-        // Map dots pop in one after another.
-        document.querySelectorAll<SVGElement>("[data-pop]").forEach((svg) => {
-          gsap.from(svg.querySelectorAll("[data-dot]"), {
-            scale: 0,
-            opacity: 0,
-            transformOrigin: "center",
-            transformBox: "fill-box",
-            duration: 0.6,
-            ease: "back.out(2)",
-            stagger: 0.18,
-            scrollTrigger: { trigger: svg, start: "top 80%", once: true }
-          })
-        })
-
-        // Equation rows fade in one after another.
-        document.querySelectorAll<HTMLElement>("[data-terms]").forEach((el) => {
-          const rows = el.querySelectorAll(
-            ".katex-html .vlist-t .vlist-r > .vlist > span"
-          )
-          if (!rows.length) return
-          gsap.from(rows, {
-            opacity: 0,
-            y: 8,
-            duration: 0.5,
-            stagger: 0.12,
-            scrollTrigger: { trigger: el, start: "top 80%", once: true }
-          })
-        })
 
         // Code lines highlight in sequence as the tile scrolls through.
         document

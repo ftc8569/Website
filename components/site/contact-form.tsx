@@ -27,7 +27,7 @@ function mailtoFor(fields: Record<string, string>) {
     fields.message,
     "",
     fields.name && `Name: ${fields.name}`,
-    fields.organisation && `Organisation: ${fields.organisation}`
+    fields.organization && `Organization: ${fields.organization}`
   ]
     .filter((line): line is string => typeof line === "string")
     .join("\n")
@@ -83,7 +83,7 @@ export default function ContactForm() {
         body: JSON.stringify({
           name: data.name,
           email: data.email,
-          organisation: data.organisation,
+          organization: data.organization,
           reason: data.reason,
           subject: data.reason,
           entry: data.message,
@@ -135,10 +135,10 @@ export default function ContactForm() {
         </Field>
       </div>
       <div className="form-row">
-        <Field id="organisation" label="Organisation (optional)">
+        <Field id="organization" label="Organization (optional)">
           <input
-            id="organisation"
-            name="organisation"
+            id="organization"
+            name="organization"
             type="text"
             autoComplete="organization"
             maxLength={160}

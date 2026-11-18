@@ -77,7 +77,7 @@ function MemberCard({ member }: { member: Member }) {
 
   return (
     <figure className="person">
-      <div className="media media--square" data-sharpen>
+      <div className="media media--square">
         {failed ? (
           <Silhouette />
         ) : (
@@ -155,7 +155,6 @@ export default function Roster({ team }: { team: TeamData }) {
             </section>
           )
       )}
-      <p className="roster-total">{total} students across three subteams.</p>
     </div>
   )
 }

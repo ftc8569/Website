@@ -6,7 +6,7 @@ import { notFound } from "next/navigation"
 
 /*
  * Development-only review page: every site photo in one grid with the shared
- * colour grade applied, so you can check that tones match side by side.
+ * color grade applied, so you can check that tones match side by side.
  * Returns 404 in production builds.
  */
 export const metadata: Metadata = {

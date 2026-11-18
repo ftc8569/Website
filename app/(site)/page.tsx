@@ -5,15 +5,16 @@ import HeroExplode from "@/components/home/hero-explode"
 import PinnedGallery, {
   type GalleryPhoto
 } from "@/components/home/pinned-gallery"
-import { impactStats, resourceLinks, sponsors } from "@/components/home/content"
+import { resourceLinks, sponsors } from "@/components/home/content"
 import Crossfade, { type FadePhoto } from "@/components/site/crossfade"
 import Marquee from "@/components/site/marquee"
 import { MoreLink, PageTitle, SectionHead, Stats } from "@/components/site/ui"
 
+/* All about the robot in the hero: last season's Worlds robot. */
 const heroStats = [
-  { value: "106", label: "Top score at our Oct scrimmage" },
-  { value: "18", label: "Students" },
-  { value: "16", label: "CNC-machined parts on our last robot" }
+  { value: "2.5s", label: "Cycle time, down from 8s" },
+  { value: "2×", label: "Scoring rate of our States robot" },
+  { value: "3", label: "Artifacts held at once" }
 ]
 
 const subteams: {
@@ -249,32 +250,10 @@ export default function HomePage() {
         <div className="wrap--media">
           <SectionHead
             title="From the lab and the field"
-            sub="Twelve photos from this season and last."
+            sub="From this season and last. Each photo says what it shows."
           />
         </div>
         <PinnedGallery photos={gallery} />
-      </section>
-
-      {/* ------------------------------------------------------ Outreach */}
-      <section className="section section--surface section--photo-bg">
-        <div className="section-bg" aria-hidden="true">
-          <Image
-            src="/team-hero.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            style={{ objectPosition: "50% 30%" }}
-          />
-        </div>
-        <div className="wrap">
-          <SectionHead
-            title="Outreach, by the numbers"
-            sub="Counts we can back up, with the date we took them."
-          />
-          <div>
-            <Stats items={impactStats} strip />
-          </div>
-        </div>
       </section>
 
       {/* ------------------------------------------------------ Sponsors */}

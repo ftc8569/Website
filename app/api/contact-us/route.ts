@@ -19,7 +19,7 @@ type ContactUsData = {
   name: string
   subject: string
   token: string
-  organisation?: string
+  organization?: string
   reason?: string
   /* Honeypot: real visitors never see or fill this field. */
   website?: string
@@ -62,8 +62,8 @@ function isContactUsData(value: unknown): value is ContactUsData {
     typeof data.token === "string" &&
     (data.name === undefined || typeof data.name === "string") &&
     (data.subject === undefined || typeof data.subject === "string") &&
-    (data.organisation === undefined ||
-      typeof data.organisation === "string") &&
+    (data.organization === undefined ||
+      typeof data.organization === "string") &&
     (data.reason === undefined || typeof data.reason === "string") &&
     (data.website === undefined || typeof data.website === "string") &&
     (data.startedAt === undefined || typeof data.startedAt === "number")
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
 
   const name = singleLine(body.name ?? "", 120)
   const subject = singleLine(body.subject ?? "", 120)
-  const organisation = singleLine(body.organisation ?? "", 160)
+  const organization = singleLine(body.organization ?? "", 160)
   const reason = REASONS.has(body.reason ?? "") ? body.reason! : ""
   const token = body.token.trim()
 
@@ -178,7 +178,7 @@ export async function POST(request: Request) {
       replyTo: { name, address: email },
       cc: { name, address: email },
       subject: `Contact Us: ${reason || subject || "Website message"}`,
-      html: `<!doctype html><html lang="en"><body><p>Thank you for reaching out to us. We will get back to you as soon as possible.</p><hr /><p><strong>From:</strong> ${escapeHtml(name || "(no name)")}${organisation ? `, ${escapeHtml(organisation)}` : ""}<br /><strong>Reason:</strong> ${escapeHtml(reason || subject || "Not given")}</p><p>${escapeHtml(entry).replace(/\n/g, "<br />")}</p></body></html>`
+      html: `<!doctype html><html lang="en"><body><p>Thank you for reaching out to us. We will get back to you as soon as possible.</p><hr /><p><strong>From:</strong> ${escapeHtml(name || "(no name)")}${organization ? `, ${escapeHtml(organization)}` : ""}<br /><strong>Reason:</strong> ${escapeHtml(reason || subject || "Not given")}</p><p>${escapeHtml(entry).replace(/\n/g, "<br />")}</p></body></html>`
     })
   } catch {
     return jsonError(
