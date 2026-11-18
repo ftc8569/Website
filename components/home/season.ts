@@ -160,3 +160,94 @@ export const seasonEvents: SeasonEvent[] = [
     credit: "Photos by Neil"
   }
 ]
+
+/*
+ * Every photo we use from the 2026 NCFTC kickoff, for the gallery under the
+ * timeline. All show our own talks.
+ */
+export const kickoffGallery: SeasonPhoto[] = [
+  {
+    src: "/season/kickoff-mech-title.webp",
+    alt: "Our two presenters beside the title slide, Mechanical Optimization for FTC Design",
+    position: "50% 40%"
+  },
+  {
+    src: "/season/kickoff-8640.webp",
+    alt: "Our presenters at the podium before the Mechanical Optimization talk"
+  },
+  {
+    src: "/season/kickoff-8642.webp",
+    alt: "A presenter in front of the agenda slide, Today in Three Parts"
+  },
+  {
+    src: "/season/kickoff-mech-presenters-close.webp",
+    alt: "Our two presenters talking at the podium",
+    position: "50% 30%"
+  },
+  {
+    src: "/season/kickoff-8649.webp",
+    alt: "Both presenters at the podium during the materials section"
+  },
+  {
+    src: "/season/kickoff-9286.webp",
+    alt: "A presenter pointing up at the slide while his co-presenter looks on"
+  },
+  {
+    src: "/season/kickoff-mech-assembly.webp",
+    alt: "Our two presenters explaining assembly mates in CAD",
+    position: "40% 45%"
+  },
+  {
+    src: "/season/kickoff-mech-bracket.webp",
+    alt: "A presenter pointing at a simulated bracket coloured by stress"
+  },
+  {
+    src: "/season/kickoff-9320.webp",
+    alt: "A presenter in front of a CAD render of a robot frame"
+  },
+  {
+    src: "/season/kickoff-8664.webp",
+    alt: "A presenter explaining impact loads on the sideplate"
+  },
+  {
+    src: "/season/kickoff-9330.webp",
+    alt: "A presenter gesturing at the sideplate deformation scale"
+  },
+  {
+    src: "/season/kickoff-mech-deformation.webp",
+    alt: "A presenter explaining the sideplate deformation results"
+  },
+  {
+    src: "/season/kickoff-8667.webp",
+    alt: "A presenter pointing at the Sideplate Results slide"
+  },
+  {
+    src: "/season/kickoff-8668.webp",
+    alt: "Both presenters in front of the Sideplate Results slide"
+  },
+  {
+    src: "/season/kickoff-mech-safety.webp",
+    alt: "A presenter pointing at the sideplate safety-factor results"
+  },
+  {
+    src: "/season/kickoff-mech-results.webp",
+    alt: "A presenter pointing at the final sideplate stress plot"
+  },
+  {
+    src: "/season/kickoff-9345.webp",
+    alt: "A presenter beside the stress plot for the final sideplate version"
+  },
+  {
+    src: "/season/kickoff-8686.webp",
+    alt: "A presenter in front of the sideplate geometry in CAD"
+  },
+  {
+    src: "/season/kickoff-8674.webp",
+    alt: "A presenter walking through a drone CAD model on screen"
+  },
+  {
+    src: "/season/kickoff-questions.webp",
+    alt: "Taking questions in front of our closing slide with the team's Instagram, website and email",
+    position: "center 30%"
+  }
+]

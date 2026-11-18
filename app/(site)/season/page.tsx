@@ -1,13 +1,15 @@
 import type { Metadata } from "next"
 
 import {
+  kickoffGallery,
   nextEvent,
   seasonEvents,
   seasonName,
   seasonYears
 } from "@/components/home/season"
+import PhotoGrid from "@/components/site/photo-grid"
 import SeasonTimeline from "@/components/site/season-timeline"
-import { LocalNav, PageHero } from "@/components/site/ui"
+import { LocalNav, PageHero, SectionHead } from "@/components/site/ui"
 
 export const metadata: Metadata = {
   title: "Season",
@@ -30,12 +32,26 @@ export default function SeasonPage() {
         links={[
           { href: "#kickoff", label: "Sep 13" },
           { href: "#ri5w", label: "Oct 18" },
-          { href: "#next", label: "Next" }
+          { href: "#next", label: "Next" },
+          { href: "#kickoff-photos", label: "Photos" }
         ]}
       />
       <section className="section tex-field-section">
         <div className="wrap">
           <SeasonTimeline events={seasonEvents} next={nextEvent} />
+        </div>
+      </section>
+
+      <section id="kickoff-photos" className="section section--surface">
+        <div className="wrap--media">
+          <SectionHead
+            eyebrow="Sep 13 · NCFTC kickoff"
+            title="Kickoff photos"
+            sub={`${kickoffGallery.length} photos from our talks at the 2026 kickoff. Tap one to see it larger.`}
+          />
+          <div data-reveal>
+            <PhotoGrid photos={kickoffGallery} />
+          </div>
         </div>
       </section>
     </main>

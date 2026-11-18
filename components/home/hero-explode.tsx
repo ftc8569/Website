@@ -7,14 +7,18 @@ import RobotViewer from "@/components/home/robot-viewer"
 import { loadMotion, prefersReducedMotion } from "@/components/motion/load"
 
 /*
- * The Worlds robot, held in place while you scroll the next ~120vh. It turns half
- * a turn, then its subsystems separate along their axes with labels, then
- * come back together.
+ * The home hero: one full screen, our copy on the left and the Worlds robot
+ * CAD filling the right on a blueprint grid, with spec callouts like an
+ * engineering drawing.
+ *
+ * The whole screen stays put (position: sticky) for the next ~120vh of
+ * scrolling while the robot turns half a turn, then its subsystems separate
+ * with labels and come back together. Sticky rather than a JS pin, so no
+ * spacer is inserted and nothing shifts when motion loads.
  *
  * The GLB is one mesh with no named parts, so the "exploded" pieces are our
- * own CAD renders of each subsystem layered around the model. Under reduced
- * motion the renders sit in a plain row below the model instead. Anything
- * passed as children (the stat strip) stays with the model while it sticks.
+ * own CAD renders of each subsystem. Under reduced motion the hero is a
+ * normal, static first screen.
  */
 const LAYERS = [
   {
@@ -47,7 +51,15 @@ const LAYERS = [
   }
 ]
 
-export default function HeroExplode({ children }: { children?: ReactNode }) {
+/* Real numbers from the Robot page, placed like drawing callouts. */
+const CALLOUTS = [
+  { text: "15.2″ × 14.5″ chassis", at: "tl" },
+  { text: "2 × 6000 RPM steel flywheels", at: "tr" },
+  { text: "2.5 s cycle, down from 8 s", at: "bl" },
+  { text: "360° shoot-on-the-move turret", at: "br" }
+]
+
+export default function HeroExplode({ children }: { children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null)
   const spin = useRef(0)
 
@@ -59,33 +71,34 @@ export default function HeroExplode({ children }: { children?: ReactNode }) {
 
     void loadMotion().then(({ gsap }) => {
       if (disposed) return
-      node.classList.add("explode--live")
       const ctx = gsap.context(() => {
+        const cad = node.querySelector<HTMLElement>(".hero-cad")
         const model = node.querySelector(".hero-model")
+        const copy = node.querySelector(".hero-copy")
+        const callouts = gsap.utils.toArray<HTMLElement>(".callout", node)
         const layers = gsap.utils.toArray<HTMLElement>(".explode-layer", node)
         const labels = gsap.utils.toArray<HTMLElement>(".explode-label", node)
-        const box = node.querySelector<HTMLElement>(".explode-box") ?? node
         const spread = () => ({
-          x: box.clientWidth * 0.3,
-          y: box.clientHeight * 0.27
+          x: (cad?.clientWidth ?? 600) * 0.3,
+          y: (cad?.clientHeight ?? 500) * 0.28
         })
         gsap.set(layers, { opacity: 0, scale: 0.55, x: 0, y: 0 })
         gsap.set(labels, { opacity: 0 })
 
-        const tl = gsap.timeline({
-          defaults: { ease: "power2.inOut" },
-          // The track is 120vh taller than the robot from first paint and the
-          // robot is position: sticky inside it, so no pin spacer is ever
-          // inserted and nothing on the page shifts when motion loads.
-          scrollTrigger: {
-            trigger: node.parentElement ?? node,
-            start: "top 56px",
-            end: () => `+=${window.innerHeight * 1.2}`,
-            scrub: 0.6,
-            invalidateOnRefresh: true
-          }
-        })
-        tl.to(spin, { current: 1, duration: 3 })
+        gsap
+          .timeline({
+            defaults: { ease: "power2.inOut" },
+            scrollTrigger: {
+              trigger: node.parentElement ?? node,
+              start: "top 48px",
+              end: () => `+=${window.innerHeight * 1.2}`,
+              scrub: 0.6,
+              invalidateOnRefresh: true
+            }
+          })
+          .to(spin, { current: 1, duration: 3 })
+          .to(copy, { opacity: 0.25, duration: 1.2 }, "<0.6")
+          .to(callouts, { opacity: 0, duration: 0.8 }, "<")
           .to(model, { opacity: 0.12, scale: 0.88, duration: 1.4 }, ">-0.4")
           .to(
             layers,
@@ -108,11 +121,9 @@ export default function HeroExplode({ children }: { children?: ReactNode }) {
             "<"
           )
           .to(model, { opacity: 1, scale: 1, duration: 1.4 }, "<0.3")
+          .to([copy, ...callouts], { opacity: 1, duration: 1 }, "<0.4")
       }, node)
-      revert = () => {
-        ctx.revert()
-        node.classList.remove("explode--live")
-      }
+      revert = () => ctx.revert()
     })
 
     return () => {
@@ -122,12 +133,23 @@ export default function HeroExplode({ children }: { children?: ReactNode }) {
   }, [])
 
   return (
-    <div className="explode-track">
-      <div className="explode" ref={stage}>
-        <div className="explode-box">
+    <section className="hero-track tex-cad">
+      <div className="hero-stage" ref={stage}>
+        <div className="hero-copy">{children}</div>
+        <div className="hero-cad">
           <div className="hero-model">
             <RobotViewer spin={spin} />
           </div>
+          <ul className="callouts" aria-label="Worlds robot specifications">
+            {CALLOUTS.map((callout) => (
+              <li
+                className={`callout callout--${callout.at}`}
+                key={callout.text}
+              >
+                {callout.text}
+              </li>
+            ))}
+          </ul>
           <ul className="explode-layers" aria-label="Worlds robot subsystems">
             {LAYERS.map((layer) => (
               <li className="explode-layer" key={layer.name}>
@@ -142,9 +164,11 @@ export default function HeroExplode({ children }: { children?: ReactNode }) {
               </li>
             ))}
           </ul>
+          <p className="hero-cad-tag" aria-hidden="true">
+            WORLDS ROBOT · CAD · 2025–26
+          </p>
         </div>
-        {children}
       </div>
-    </div>
+    </section>
   )
 }

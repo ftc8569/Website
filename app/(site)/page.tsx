@@ -166,29 +166,23 @@ export default function HomePage() {
   return (
     <main>
       {/* ---------------------------------------------------------- Hero */}
-      <section className="hero-home">
-        <div className="wrap">
-          <p className="eyebrow">FTC Team 8569 · NCSSM, Durham NC</p>
-          <PageTitle>RoboKnights</PageTitle>
-          <p className="subhead">
-            Eighteen students at NCSSM designing, machining and coding a
-            competition robot from scratch.
-          </p>
-          <div className="actions">
-            <Link className="btn" href="/robot">
-              See the robot
-            </Link>
-            <MoreLink href="/season">Follow the season</MoreLink>
-          </div>
+      <HeroExplode>
+        <p className="eyebrow">FTC Team 8569 · NCSSM, Durham NC</p>
+        <PageTitle>RoboKnights</PageTitle>
+        <p className="subhead">
+          Eighteen students at NCSSM designing, machining and coding a
+          competition robot from scratch.
+        </p>
+        <div className="actions actions--left">
+          <Link className="btn" href="/robot">
+            See the robot
+          </Link>
+          <MoreLink href="/season">Follow the season</MoreLink>
         </div>
-        <div className="wrap--media">
-          <HeroExplode>
-            <div className="hero-stats tex-alu">
-              <Stats items={heroStats} strip />
-            </div>
-          </HeroExplode>
+        <div className="hero-stats">
+          <Stats items={heroStats} />
         </div>
-      </section>
+      </HeroExplode>
 
       <div className="perf-band" aria-hidden="true" />
 

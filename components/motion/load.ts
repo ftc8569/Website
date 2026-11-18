@@ -69,7 +69,7 @@ export async function startSmoothScroll() {
     import("lenis")
   ])
   if (lenis) return lenis
-  lenis = new LenisCtor({ anchors: { offset: -100 }, lerp: 0.12 })
+  lenis = new LenisCtor({ anchors: true, lerp: 0.12 })
   lenis.on("scroll", ScrollTrigger.update)
   gsap.ticker.add((time) => lenis?.raf(time * 1000))
   gsap.ticker.lagSmoothing(0)
