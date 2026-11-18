@@ -59,10 +59,12 @@ export default function Marquee({ logos }: { logos: Logo[] }) {
       ref={root}
       data-paused={paused || !visible || undefined}
     >
-      <ul className="marquee-track" aria-label="Sponsors">
-        {logos.map((logo) => item(logo, 0))}
-        {logos.map((logo) => item(logo, 1))}
-      </ul>
+      <div className="marquee-window">
+        <ul className="marquee-track" aria-label="Sponsors">
+          {logos.map((logo) => item(logo, 0))}
+          {logos.map((logo) => item(logo, 1))}
+        </ul>
+      </div>
       <button
         type="button"
         className="marquee-toggle"

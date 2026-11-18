@@ -4,7 +4,6 @@ import Image from "next/image"
 import CodeTile from "@/components/site/code-tile"
 import MathEquation from "@/components/site/math-equation"
 import StateMachine from "@/components/site/state-machine"
-import Tape from "@/components/site/tape"
 import {
   aiPractice,
   codePractice,
@@ -166,12 +165,8 @@ export default function SoftwarePage() {
         action={{ href: GITHUB, label: "GitHub", external: true }}
       />
 
-      <section className="section tex-cad">
+      <section className="section">
         <div className="wrap--media features">
-          <Tape
-            color="white"
-            style={{ top: -14, left: "8%", ["--tape-r" as string]: "-3deg" }}
-          />
           {features.map((feature, index) => (
             <article
               className={`feature${index % 2 ? " feature--flip" : ""}`}
@@ -270,7 +265,7 @@ export default function SoftwarePage() {
         </div>
       </section>
 
-      <section className="section tex-cad">
+      <section className="section">
         <div className="wrap">
           <SectionHead
             eyebrow="From the code"

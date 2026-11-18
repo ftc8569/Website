@@ -10,7 +10,6 @@ import {
   type Mentor
 } from "@/components/home/content"
 import Marquee from "@/components/site/marquee"
-import Tape from "@/components/site/tape"
 import { PageHero, SectionHead, Silhouette } from "@/components/site/ui"
 
 function Logo({
@@ -105,10 +104,6 @@ export default function TeamView({ team }: { team: TeamData }) {
             sub="Sponsors and grants pay for the program. These are the organisations behind it."
           />
           <div className="grid grid--3 logo-grid" data-reveal>
-            <Tape
-              color="white"
-              style={{ top: -14, left: 24, ["--tape-r" as string]: "-4deg" }}
-            />
             {sponsors.map((logo) => (
               <Logo key={logo.name} {...logo} size="large" />
             ))}

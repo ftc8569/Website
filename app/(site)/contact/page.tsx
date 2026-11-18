@@ -3,7 +3,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 
 import ContactForm from "@/components/site/contact-form"
-import Tape from "@/components/site/tape"
 import { PageHead } from "@/components/site/ui"
 
 export const metadata: Metadata = {
@@ -62,10 +61,6 @@ export default function ContactPage() {
           </div>
           <div className="wrap">
             <div className="tile form-tile" data-reveal>
-              <Tape
-                color="pink"
-                style={{ top: -12, right: 48, ["--tape-r" as string]: "4deg" }}
-              />
               <h2 style={{ fontSize: "var(--fs-h3)" }}>Send us a message</h2>
               <p className="body" style={{ marginTop: 8, marginBottom: 32 }}>
                 It goes straight to the team inbox. We reply within a few days.

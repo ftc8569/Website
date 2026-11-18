@@ -1,6 +1,5 @@
 import Image from "next/image"
 
-import Odometer from "@/components/motion/odometer"
 import SplitHeading from "@/components/motion/split-heading"
 import Link from "next/link"
 import { ViewTransition, type ReactNode } from "react"
@@ -189,9 +188,7 @@ export function Stats({
       {items.map((item) => (
         <div key={item.label}>
           <dt>{item.label}</dt>
-          <dd className="num">
-            <Odometer value={item.value} />
-          </dd>
+          <dd className="num">{item.value}</dd>
         </div>
       ))}
     </dl>

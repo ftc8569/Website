@@ -22,8 +22,7 @@ import {
  *   data-codelines   code lines highlight in order as you scroll
  * Headline line reveals and odometer numbers are React components
  * (motion/split-heading.tsx, motion/odometer.tsx) so they never rewrite
- * markup React owns. Plus spotlight/tilt on .spot tiles, magnetic .btn, and the local-nav
- * progress line. Nothing runs under prefers-reduced-motion.
+ * markup React owns. Plus spotlight/tilt on .spot tiles, magnetic .btn. Nothing runs under prefers-reduced-motion.
  */
 
 const inViewport = (el: Element) => {
@@ -79,37 +78,6 @@ export default function MotionRoot() {
       document.removeEventListener("pointerout", onOut)
     }
   }, [])
-
-  // Local-nav progress line. Cheap, no library.
-  useEffect(() => {
-    const nav = document.querySelector<HTMLElement>(".localnav")
-    if (!nav) return
-    const bar = document.createElement("span")
-    bar.className = "localnav-progress"
-    bar.setAttribute("aria-hidden", "true")
-    nav.appendChild(bar)
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      bar.style.setProperty(
-        "--progress",
-        String(max > 0 ? Math.min(1, window.scrollY / max) : 0)
-      )
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener("scroll", schedule, { passive: true })
-    window.addEventListener("resize", schedule)
-    return () => {
-      window.removeEventListener("scroll", schedule)
-      window.removeEventListener("resize", schedule)
-      cancelAnimationFrame(frame)
-      bar.remove()
-    }
-  }, [pathname])
 
   // Tiles that get the hover spotlight.
   useEffect(() => {

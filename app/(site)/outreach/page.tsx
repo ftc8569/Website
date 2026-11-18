@@ -8,7 +8,6 @@ import {
 } from "@/components/home/content"
 import Crossfade from "@/components/site/crossfade"
 import NcMap from "@/components/site/nc-map"
-import Tape from "@/components/site/tape"
 import { LocalNav, PageTitle, SectionHead, Stats } from "@/components/site/ui"
 
 const COLLAGE = [
@@ -106,10 +105,6 @@ export default function OutreachPage() {
             </p>
           </div>
           <div className="collage" role="group" aria-label="Outreach photos">
-            <Tape
-              color="pink"
-              style={{ top: 2, left: "38%", ["--tape-r" as string]: "-6deg" }}
-            />
             {COLLAGE.map((photo, index) => (
               <div
                 className={`media collage-photo collage-photo--${index}`}
@@ -209,7 +204,7 @@ export default function OutreachPage() {
       <section className="section section--surface">
         <div className="wrap">
           <SectionHead title="By the numbers" />
-          <div data-reveal data-odometer>
+          <div data-reveal>
             <Stats items={impactStats} strip />
           </div>
         </div>

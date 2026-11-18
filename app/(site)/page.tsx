@@ -8,7 +8,6 @@ import PinnedGallery, {
 import { impactStats, resourceLinks, sponsors } from "@/components/home/content"
 import Crossfade, { type FadePhoto } from "@/components/site/crossfade"
 import Marquee from "@/components/site/marquee"
-import Tape from "@/components/site/tape"
 import { MoreLink, PageTitle, SectionHead, Stats } from "@/components/site/ui"
 
 const heroStats = [
@@ -190,10 +189,6 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap--media">
           <article className="tile tile--split latest" data-reveal>
-            <Tape
-              color="white"
-              style={{ top: -12, left: 56, ["--tape-r" as string]: "-5deg" }}
-            />
             <div className="tile-copy">
               <p className="eyebrow">Latest</p>
               <h2>This season: BioBuzz</h2>
@@ -276,7 +271,7 @@ export default function HomePage() {
             title="Outreach, by the numbers"
             sub="Counts we can back up, with the date we took them."
           />
-          <div data-odometer>
+          <div>
             <Stats items={impactStats} strip />
           </div>
         </div>

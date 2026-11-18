@@ -21,11 +21,11 @@ export default function SeasonPage() {
   return (
     <main>
       <PageHero
-        image="/season/ri5w-huddle.jpg"
-        imagePosition="center 35%"
+        image="/season/ri5w-robot-red.jpg"
+        imagePosition="center 62%"
         eyebrow={`${seasonYears} season · ${seasonName}`}
-        title="This season so far"
-        sub="Every event, in order, with what happened."
+        title="Top score at our first scrimmage."
+        sub="Our new robot won 106–39 with 5064 at the Robot in 5 Weeks scrimmage, five weeks after we gave two talks at the NCFTC kickoff."
       />
       <LocalNav
         title="Season"
@@ -36,13 +36,9 @@ export default function SeasonPage() {
           { href: "#kickoff-photos", label: "Photos" }
         ]}
       />
-      <section className="section tex-field-section">
-        <div className="wrap">
-          <SeasonTimeline events={seasonEvents} next={nextEvent} />
-        </div>
-      </section>
+      <SeasonTimeline events={seasonEvents} next={nextEvent} />
 
-      <section id="kickoff-photos" className="section section--surface">
+      <section id="kickoff-photos" className="section">
         <div className="wrap--media">
           <SectionHead
             eyebrow="Sep 13 · NCFTC kickoff"

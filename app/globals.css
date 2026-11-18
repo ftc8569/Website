@@ -1140,179 +1140,6 @@ main {
   text-align: center;
 }
 
-/* ----- Season timeline */
-.timeline {
-  position: relative;
-  margin: 0;
-  padding: 0 0 0 40px;
-  list-style: none;
-}
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 7px;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.16);
-}
-.timeline-item {
-  position: relative;
-}
-.timeline-item + .timeline-item {
-  margin-top: 24px;
-}
-.timeline-dot {
-  position: absolute;
-  top: 44px;
-  left: -40px;
-  width: 15px;
-  height: 15px;
-  border: 3px solid var(--bg);
-  border-radius: 50%;
-  background: var(--text);
-}
-.timeline-dot--open {
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1.5px var(--text-2);
-}
-.timeline-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-2);
-  font-size: var(--fs-caption);
-  font-weight: 600;
-}
-.timeline-title {
-  margin-top: 12px;
-  font-size: 32px;
-  line-height: 1.12;
-}
-.timeline-tile .body {
-  margin-top: 10px;
-  max-width: 60ch;
-}
-.timeline-highlight {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 8px 20px;
-  margin-top: 32px;
-}
-.timeline-big {
-  color: var(--accent);
-  font-size: clamp(72px, 12vw, 120px);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-}
-.timeline-big-label {
-  padding-bottom: 6px;
-  color: var(--text);
-  font-size: 19px;
-  font-weight: 600;
-}
-.timeline-big-label span {
-  display: block;
-  margin-top: 4px;
-  color: var(--text-2);
-  font-size: var(--fs-caption);
-  font-weight: 400;
-}
-.timeline-stats {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--hairline);
-}
-.timeline-stats .stats dd {
-  font-size: 32px;
-}
-.timeline-photos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 28px;
-}
-.timeline-photos--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.timeline-photos .media {
-  border-radius: var(--radius-small);
-}
-.timeline-photos .media:only-child {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
-}
-.timeline-credit {
-  margin-top: 12px;
-}
-@media (max-width: 734px) {
-  .timeline {
-    padding-left: 28px;
-  }
-  .timeline::before {
-    left: 5px;
-  }
-  .timeline-dot {
-    left: -28px;
-    top: 36px;
-    width: 11px;
-    height: 11px;
-    border-width: 2px;
-  }
-  .timeline-title {
-    font-size: 26px;
-  }
-  .timeline-photos,
-  .timeline-photos--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .timeline-stats .stats {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-}
-
-.findings {
-  width: 100%;
-  margin-top: 24px;
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  overflow: hidden;
-  border-radius: var(--radius-small);
-  background: var(--surface);
-}
-.findings th,
-.findings td {
-  padding: 14px 16px;
-  text-align: left;
-  vertical-align: top;
-}
-.findings th {
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  border-bottom: 1px solid var(--hairline);
-}
-.findings td {
-  color: var(--text-2);
-  font-size: var(--fs-caption);
-}
-.findings th + th,
-.findings td + td {
-  border-left: 1px solid var(--hairline);
-}
-@media (max-width: 480px) {
-  .findings th,
-  .findings td {
-    padding: 12px 10px;
-  }
-}
-
 /* ----- Robot */
 .robot-hero-render {
   width: min(100%, 620px);
@@ -1971,8 +1798,6 @@ main {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Fine horizontal noise for brushed aluminium. */
   --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.002 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
-  /* Foam field tile with interlocking (dovetail) edges, 120px square. */
-  --field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 .5h20l4 6h12l4-6h40l4 6h12l4-6h20M.5 0v20l6 4v12l-6 4v40l6 4v12l-6 4v20' fill='none' stroke='%23fff' stroke-opacity='.05'/%3E%3C/svg%3E");
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2064,13 +1889,6 @@ body::after {
   );
 }
 
-/* Foam field tiles, very faint, for the Season page. */
-.tex-field {
-  background-color: var(--bg);
-  background-image: var(--field);
-  background-size: 120px 120px;
-}
-
 /* Perforated aluminium channel: rows of holes on a grid. */
 .perf-band {
   height: 28px;
@@ -2092,22 +1910,6 @@ body::after {
   background-size: 24px 24px;
 }
 
-/* Gaffer tape strips with torn ends. One per page. */
-.tape {
-  position: absolute;
-  z-index: 3;
-  width: var(--tape-w, 132px);
-  height: 30px;
-  pointer-events: none;
-  transform: rotate(var(--tape-r, -4deg));
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
-}
-.tape svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 /* ===================================================== motion helpers */
 
 /* Line-by-line headline reveal (JS splits lines; no-JS shows text). */
@@ -2119,27 +1921,6 @@ body::after {
 }
 .line-inner {
   display: block;
-}
-
-/* Odometer digits. */
-.odo {
-  display: inline-flex;
-  overflow: hidden;
-  vertical-align: top;
-  line-height: 1.1;
-}
-.odo-col {
-  display: inline-block;
-  height: 1.1em;
-  overflow: hidden;
-}
-.odo-col > span {
-  display: block;
-  transition: transform 900ms var(--ease-out);
-}
-.odo-col > span > span {
-  display: block;
-  height: 1.1em;
 }
 
 /* Parallax photo frames: the image is slightly larger than its frame. */
@@ -2185,18 +1966,6 @@ body::after {
   transition:
     background-color 200ms ease,
     transform 400ms var(--ease-out);
-}
-
-/* Section progress inside the local nav. */
-.localnav-progress {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  width: 100%;
-  background: var(--accent);
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left;
 }
 
 /* Page transitions: crossfade, with the page title morphing. */
@@ -2580,49 +2349,6 @@ body::after {
   .marquee-toggle {
     display: none;
   }
-}
-
-/* --------------------------------------------------- Season additions */
-.tex-field-section {
-  background-color: var(--bg);
-  background-image: var(--field);
-  background-size: 120px 120px;
-}
-.timeline-tile {
-  overflow: visible;
-}
-.timeline-lead {
-  margin-top: 24px;
-}
-[data-parallax] img {
-  height: 116% !important;
-  top: -8% !important;
-}
-.timeline-highlight {
-  position: relative;
-  isolation: isolate;
-  padding: 24px;
-  margin-left: -24px;
-  margin-right: -24px;
-  overflow: hidden;
-  border-radius: var(--radius-photo);
-}
-.timeline-scoreboard {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.18;
-  transform: scale(1.35);
-}
-.timeline-scoreboard img {
-  object-fit: cover;
-  filter: blur(1px) brightness(0.9);
-}
-.timeline-scoreboard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, rgba(20, 20, 22, 0.2), #141416 80%);
 }
 
 /* ------------------------------------------------- Robot: pairs, turn */
@@ -3204,7 +2930,229 @@ body::after {
 
 /* Anchors land below the main bar and the local nav. */
 section[id],
-[id].timeline-item,
+.event[id],
 article[id] {
   scroll-margin-top: calc(var(--nav-h) + var(--localnav-h) + 16px);
+}
+
+/* =====================================================================
+ * Navigation states: inactive links readable, current page clearly marked.
+ * ===================================================================== */
+.nav-links a {
+  color: #d2d2d7;
+}
+.nav-links a:hover {
+  color: #fff;
+}
+.nav-links a[aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 16px;
+}
+
+/* Local nav like Apple product pages: page name left, links right. */
+.localnav {
+  height: 52px;
+  background: rgba(0, 0, 0, 0.72);
+}
+.localnav-title {
+  font-size: 21px;
+}
+.localnav-links {
+  flex: 1;
+  justify-content: flex-end;
+  gap: 24px;
+}
+.localnav-links a {
+  color: #d2d2d7;
+  font-size: 13px;
+}
+.localnav-links a:hover {
+  color: #fff;
+}
+:root {
+  --localnav-h: 52px;
+}
+
+/* =====================================================================
+ * Season: open full-width events, no cards, space between them.
+ * ===================================================================== */
+.events {
+  padding-bottom: 40px;
+}
+.event {
+  width: min(100% - 2 * var(--gutter), var(--w-text));
+  margin-inline: auto;
+  padding-top: 160px;
+}
+.event-date {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.event-title {
+  margin: 8px 0 16px;
+  font-size: clamp(40px, 5.5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.event-body {
+  max-width: 680px;
+  color: var(--text-3);
+  font-size: 21px;
+  line-height: 1.4;
+}
+.event-lead {
+  margin-top: 48px;
+  border-radius: 18px;
+}
+.event-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 40px;
+  margin: 64px 0 0;
+}
+.event-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.event-stat dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.event-stat dt {
+  margin-top: 6px;
+  color: var(--text-3);
+  font-size: 17px;
+}
+.event-stat--hero {
+  grid-column: 1 / -1;
+}
+.event-stat--hero dd {
+  color: var(--accent);
+  font-size: clamp(80px, 12vw, 120px);
+  line-height: 0.95;
+}
+.event-stat--hero dt {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 600;
+}
+.event-stat--hero dt span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: 17px;
+  font-weight: 400;
+}
+.event-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin: 48px 0 0;
+}
+.event-findings dt {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.event-findings dd {
+  margin: 4px 0 0;
+  color: var(--text-3);
+  font-size: 17px;
+}
+.event-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 48px;
+}
+.event-photos--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.event-photos .media {
+  border-radius: 14px;
+}
+.event-credit {
+  margin-top: 16px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+@media (max-width: 734px) {
+  .event {
+    padding-top: 112px;
+  }
+  .event-body {
+    font-size: 19px;
+  }
+  .event-stat dd {
+    font-size: 44px;
+  }
+  .event-findings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .event-photos,
+  .event-photos--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+/* Sponsor band: compact, with the pause button tucked top-right instead of
+   reserving a row under the logos, and a normal gap to the next section. */
+.sponsors-band {
+  padding-top: 56px;
+  padding-bottom: 0;
+}
+.sponsors-band .marquee {
+  padding-bottom: 0;
+}
+.sponsors-band .marquee-toggle {
+  top: -40px;
+  right: 0;
+  bottom: auto;
+}
+.sponsors-band + .section {
+  padding-top: 88px;
+}
+#support .marquee {
+  padding-bottom: 0;
+}
+#support .marquee-toggle {
+  top: -44px;
+  right: 0;
+  bottom: auto;
+}
+/* The mask and clipping live on the logo window, so the pause button
+   outside it is never faded or cut off. */
+.marquee {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.marquee-window {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
 }

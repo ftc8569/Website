@@ -121,9 +121,9 @@ export const seasonEvents: SeasonEvent[] = [
       { value: "80", label: "hive points in one match" }
     ],
     lead: {
-      src: "/season/ri5w-robot-red.jpg",
-      alt: "Our robot with its red number plate on the field at the scrimmage",
-      position: "50% 62%"
+      src: "/season/ri5w-huddle.jpg",
+      alt: "Team members checking a robot number card at the field table before a match",
+      position: "50% 35%"
     },
     scoreboard: "/season/ri5w-high-score.jpg",
     photos: [
