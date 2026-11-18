@@ -2,7 +2,8 @@
 const nextConfig = {
   output: "standalone",
   images: {
-    formats: ["image/avif", "image/webp"]
+    formats: ["image/avif", "image/webp"],
+    qualities: [50, 75]
   }
 }
 

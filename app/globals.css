@@ -3156,3 +3156,100 @@ article[id] {
     transparent
   );
 }
+
+/* =====================================================================
+ * Home hero photo: the robot on the field behind the CAD model.
+ * ===================================================================== */
+.hero-stage {
+  isolation: isolate;
+}
+/* Full-bleed: wider than the 1320px content box, edge to edge. */
+.hero-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -2;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+}
+.hero-bg img {
+  inset: -4% !important;
+  width: 108% !important;
+  height: 108% !important;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: blur(3px) saturate(0.9) contrast(1.05) brightness(0.62);
+  animation: heroDrift 28s ease-in-out infinite alternate;
+}
+/* Readability scrims: dark on the left for the headline, a darker patch
+   behind the model, a faint pink glow, and a fade into the page below. */
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.78) 32%,
+      rgba(0, 0, 0, 0.35) 62%,
+      rgba(0, 0, 0, 0.55) 100%
+    ),
+    radial-gradient(
+      ellipse 40% 55% at 70% 52%,
+      rgba(0, 0, 0, 0.45),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at 75% 45%,
+      rgba(230, 30, 110, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      transparent 22%,
+      transparent 70%,
+      #000 100%
+    );
+}
+@keyframes heroDrift {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+}
+.hero-copy h1 {
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
+}
+.hero-copy .subhead {
+  color: rgba(255, 255, 255, 0.82);
+}
+@media (max-width: 834px) {
+  /* Text sits on top on phones, so darken from the top instead. */
+  .hero-bg::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.9) 0%,
+        rgba(0, 0, 0, 0.75) 40%,
+        rgba(0, 0, 0, 0.45) 65%,
+        #000 100%
+      ),
+      radial-gradient(
+        ellipse at 50% 70%,
+        rgba(230, 30, 110, 0.14),
+        transparent 60%
+      );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg img {
+    animation: none;
+  }
+}

@@ -8,8 +8,8 @@ import { loadMotion, prefersReducedMotion } from "@/components/motion/load"
 
 /*
  * The home hero: one full screen, our copy on the left and the Worlds robot
- * CAD filling the right on a blueprint grid, with spec callouts like an
- * engineering drawing.
+ * CAD filling the right, over a darkened photo of our robot on the field,
+ * with spec callouts like an engineering drawing.
  *
  * The whole screen stays put (position: sticky) for the next ~120vh of
  * scrolling while the robot turns half a turn, then its subsystems separate
@@ -133,8 +133,22 @@ export default function HeroExplode({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <section className="hero-track tex-cad">
+    <section className="hero-track">
       <div className="hero-stage" ref={stage}>
+        {/* Our robot on the competition field, darkened and softened so
+            the CAD model in front stays the focus. */}
+        <div className="hero-bg" aria-hidden="true">
+          <Image
+            src="/activity/robot-header.jpg"
+            alt=""
+            fill
+            loading="eager"
+            fetchPriority="high"
+            // Blurred and darkened, so a small file looks the same.
+            sizes="40vw"
+            quality={50}
+          />
+        </div>
         <div className="hero-copy">{children}</div>
         <div className="hero-cad">
           <div className="hero-model">
