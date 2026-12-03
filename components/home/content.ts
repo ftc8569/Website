@@ -52,7 +52,7 @@ export const subsystems = [
   {
     name: "Spice Rack",
     detail:
-      "Sorts artifacts by colour using a Geneva mechanism with a powered stick transfer.",
+      "Sorts artifacts by color using a Geneva mechanism with a powered stick transfer.",
     image: "/cad/spicerack-v2.webp"
   },
   {
@@ -109,7 +109,7 @@ export const iterationTracks: IterationTrack[] = [
       {
         version: "V3",
         title: "Two-layer compliant",
-        note: "A second powered row with surgical tubing closes the gap above the rollers, so artifacts stop slipping and breaking colour detection.",
+        note: "A second powered row with surgical tubing closes the gap above the rollers, so artifacts stop slipping and breaking color detection.",
         image: "/cad/intake-v3.webp"
       }
     ]
@@ -123,13 +123,13 @@ export const iterationTracks: IterationTrack[] = [
       {
         version: "V1",
         title: "Simple spindexer",
-        note: "Minimal artifact support. Hard to start and stop cleanly; ended up a centimetre or two out of position and bounced balls back.",
+        note: "Minimal artifact support. Hard to start and stop cleanly; ended up a centimeter or two out of position and bounced balls back.",
         image: "/cad/spicerack-v1.webp"
       },
       {
         version: "V2",
         title: "Geneva mechanism",
-        note: "A Geneva gear lets the motor run continuously while indexing to six fixed stops — under a millimetre of error, tuned to the intake and shooter.",
+        note: "A Geneva gear lets the motor run continuously while indexing to six fixed stops — under a millimeter of error, tuned to the intake and shooter.",
         image: "/cad/geneva.webp"
       }
     ]
@@ -217,7 +217,7 @@ export const programmingCards = [
   {
     title: "Optimal pathing",
     blurb:
-      "We pose trajectories between waypoints as an optimisation problem with modeled motor constraints, with shorter traversal time as a goal. Inspired by FRC's Choreo, we built a web interface for creating and editing those paths, so tuning an auto does not mean editing numbers in source.",
+      "We pose trajectories between waypoints as an optimization problem with modeled motor constraints, with shorter traversal time as a goal. Inspired by FRC's Choreo, we built a web interface for creating and editing those paths, so tuning an auto does not mean editing numbers in source.",
     image: "/figures/optimal-pathing.jpg",
     tag: "We built the path editor too"
   },
@@ -233,7 +233,7 @@ export const programmingCards = [
     blurb:
       "The Limelight reads AprilTags for localization and the motif pattern, and runs our own artifact classifier on its coprocessor. We label datasets with Meta's Segment Anything Model and train the lightweight competition model on Duke University's H200 GPU cluster.",
     image: "/figures/sam-tracking.jpg",
-    tag: "SAM-labelled data, trained on Duke's H200s"
+    tag: "SAM-labeled data, trained on Duke's H200s"
   },
   {
     title: "Camera-driven tuning",
@@ -245,7 +245,7 @@ export const programmingCards = [
   {
     title: "Unit-tested control",
     blurb:
-      "Every optimised control loop is measured, not assumed. We compare current against previous and expected performance on each change, which is what makes it safe to keep rewriting the control stack mid-season.",
+      "Every optimized control loop is measured, not assumed. We compare current against previous and expected performance on each change, which is what makes it safe to keep rewriting the control stack mid-season.",
     image: "/figures/unit-testing.jpg",
     tag: "Measured, not assumed"
   }
@@ -257,21 +257,21 @@ export const controlWork = [
     name: "Model Predictive Control",
     result: "Model-based trajectory planning",
     detail:
-      "Uses a robot model to evaluate future motion and choose control inputs within modeled drivetrain limits. The trajectory objective favors shorter traversal time; the result depends on model accuracy and the chosen constraints.",
+      "Our robot model predicts the next stretch of motion, and the controller picks drive commands that cover it fastest without breaking the drivetrain's limits.",
     image: "/figures/mpc-horizon.jpg"
   },
   {
     name: "Factor-graph localization",
     result: "Corrects accumulated odometry drift",
     detail:
-      "A GTSAM factor graph combines odometry with Limelight AprilTag observations to update the robot's pose. Reliable tag observations can correct error accumulated by odometry.",
+      "A GTSAM factor graph combines odometry with Limelight AprilTag sightings, so every clear view of a tag pulls the robot's position estimate back into line.",
     image: "/figures/gtsam.jpg"
   },
   {
     name: "LTV path following",
     result: "Feedback along a reference path",
     detail:
-      "We linearize the motion model around a reference path and use a Linear Time-Varying controller to update drive commands as the robot moves. Performance depends on how closely the model and reference match the robot's motion.",
+      "We linearize the motion model around the planned path, and a Linear Time-Varying controller corrects the drive commands as the robot moves so it stays on that path.",
     image: "/figures/ltv.jpg"
   },
   {
@@ -320,7 +320,7 @@ export const worldsSystems = [
   {
     name: "Flywheel shooter",
     detail:
-      "Two 6000 RPM motors driving two steel flywheels, with a dynamically integrated hood through 36° of travel and 10 mm of compression. Steel over aluminium bought us RPM stability and sub-second recovery between shots.",
+      "Two 6000 RPM motors driving two steel flywheels, with a dynamically integrated hood through 36° of travel and 10 mm of compression. Steel over aluminum bought us RPM stability and sub-second recovery between shots.",
     image: "/worlds/turret-shooter.webp"
   },
   {
@@ -336,7 +336,7 @@ export const worldsSystems = [
     image: "/worlds/intake-v3.webp"
   },
   {
-    name: "FEA-optimised chassis",
+    name: "FEA-optimized chassis",
     detail:
       "Finite element analysis on the drivetrain plates showed us where material was doing nothing, so we pocketed it out. The chassis is 15.2″ × 14.5″, with the battery and four motors low in the base.",
     image: "/worlds/fea.webp"
@@ -435,7 +435,7 @@ export const socialStats: Stat[] = [
 /* ------------------------------------------------------------------ */
 
 /*
- * Organisation homepages. Shelby Dental Care Center and WarmHub have no link
+ * Organization homepages. Shelby Dental Care Center and WarmHub have no link
  * because we couldn't confirm the right address. TODO: add them.
  */
 export type Org = { name: string; src: string; href?: string }
@@ -443,7 +443,7 @@ export type Org = { name: string; src: string; href?: string }
 export const sponsors: Org[] = [
   {
     name: "Gene Haas Foundation",
-    src: "/logos/genehaas.png",
+    src: "/logos/genehaas-knockout.png",
     href: "https://ghaasfoundation.org"
   },
   {
@@ -466,7 +466,11 @@ export const collaborators: Org[] = [
   { name: "Intel", src: "/logos/intel.png", href: "https://www.intel.com" },
   { name: "IBM", src: "/logos/ibm.png", href: "https://www.ibm.com" },
   { name: "MIT", src: "/logos/mit.png", href: "https://www.mit.edu" },
-  { name: "Duke University", src: "/logos/duke.png", href: "https://duke.edu" },
+  {
+    name: "Duke University",
+    src: "/logos/duke-knockout.png",
+    href: "https://duke.edu"
+  },
   {
     name: "UNC Chapel Hill",
     src: "/logos/unc.png",

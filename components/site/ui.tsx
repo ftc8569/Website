@@ -1,7 +1,5 @@
 import Image from "next/image"
 
-import Odometer from "@/components/motion/odometer"
-import SplitHeading from "@/components/motion/split-heading"
 import Link from "next/link"
 import { ViewTransition, type ReactNode } from "react"
 
@@ -40,11 +38,9 @@ export function SectionHead({
           {eyebrow}
         </p>
       )}
-      {typeof title === "string" ? (
-        <SplitHeading as={Heading} className="headline" text={title} />
-      ) : (
-        <Heading className="headline">{title}</Heading>
-      )}
+      <Heading className="headline" data-reveal>
+        {title}
+      </Heading>
       {sub && (
         <p className="subhead" data-reveal>
           {sub}
@@ -66,7 +62,7 @@ export function PageTitle({ children }: { children: ReactNode }) {
   )
 }
 
-/* Inner-page hero: full-bleed colour photo with a bottom gradient. */
+/* Inner-page hero: full-bleed color photo with a bottom gradient. */
 export function PageHero({
   eyebrow,
   title,
@@ -189,9 +185,7 @@ export function Stats({
       {items.map((item) => (
         <div key={item.label}>
           <dt>{item.label}</dt>
-          <dd className="num">
-            <Odometer value={item.value} />
-          </dd>
+          <dd className="num">{item.value}</dd>
         </div>
       ))}
     </dl>

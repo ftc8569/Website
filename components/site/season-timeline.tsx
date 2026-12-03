@@ -1,15 +1,15 @@
 import Image from "next/image"
 
 import type { SeasonEvent } from "@/components/home/season"
-import Tape from "@/components/site/tape"
-import { Stats } from "@/components/site/ui"
 
 /* At most six grid photos per event: they fill a 3-up or 2-up grid evenly. */
 const gridPhotos = (event: SeasonEvent) => (event.photos ?? []).slice(0, 6)
 
 /*
- * One column of event tiles on a thin rail. Server-rendered: every number is
- * in the HTML as its final value, so nothing ever reads "0".
+ * Each event is an open, full-width section: date, big headline, one
+ * sentence, one large photo, then plain numbers and a photo grid. No cards,
+ * no rail, no decoration; space does the separating. Every number is in the
+ * HTML as its final value.
  */
 export default function SeasonTimeline({
   events,
@@ -19,135 +19,102 @@ export default function SeasonTimeline({
   next: { date?: string; title?: string }
 }) {
   return (
-    <ol className="timeline">
-      {events.map((event, index) => {
+    <div className="events">
+      {events.map((event) => {
         const lead = event.lead ?? event.image
         const grid = gridPhotos(event)
         return (
-          <li className="timeline-item" key={event.id} id={event.id} data-slide>
-            <span className="timeline-dot" aria-hidden="true" />
-            <article className="tile timeline-tile">
-              {index === 0 && (
-                <Tape
-                  color="pink"
-                  style={{
-                    top: -12,
-                    right: 40,
-                    ["--tape-r" as string]: "5deg"
-                  }}
+          <section className="event" key={event.id} id={event.id}>
+            <p className="event-date" data-reveal>
+              {event.date} · {event.kind}
+            </p>
+            <h2 className="event-title" data-reveal>
+              {event.title}
+            </h2>
+            <p className="event-body" data-reveal>
+              {event.body}
+            </p>
+
+            {lead && (
+              <div className="event-lead media media--16x9" data-reveal>
+                <Image
+                  src={lead.src}
+                  alt={lead.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 980px"
+                  style={{ objectPosition: lead.position ?? "center" }}
                 />
-              )}
-              <p className="timeline-meta">
-                <time>{event.date}</time>
-                <span className="chip">{event.kind}</span>
-              </p>
-              <h2 className="timeline-title">{event.title}</h2>
-              <p className="body">{event.body}</p>
+              </div>
+            )}
 
-              {lead && (
-                <div className="media media--16x9 timeline-lead" data-parallax>
-                  <Image
-                    src={lead.src}
-                    alt={lead.alt}
-                    fill
-                    sizes="(max-width: 1028px) 100vw, 900px"
-                    style={{ objectPosition: lead.position ?? "center" }}
-                  />
-                </div>
-              )}
+            {(event.highlight || event.stats) && (
+              <dl className="event-stats" data-reveal>
+                {event.highlight && (
+                  <div className="event-stat event-stat--hero">
+                    <dt>
+                      {event.highlight.label}
+                      <span>{event.highlight.detail}</span>
+                    </dt>
+                    <dd className="num">{event.highlight.value}</dd>
+                  </div>
+                )}
+                {event.stats?.map((stat) => (
+                  <div className="event-stat" key={stat.label}>
+                    <dt>{stat.label}</dt>
+                    <dd className="num">{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
-              {event.highlight && (
-                <div className="timeline-highlight">
-                  {event.scoreboard && (
-                    <div className="timeline-scoreboard" aria-hidden="true">
-                      <Image
-                        src={event.scoreboard}
-                        alt=""
-                        fill
-                        sizes="600px"
-                        style={{ objectPosition: "50% 40%" }}
-                      />
-                    </div>
-                  )}
-                  <p className="timeline-big num">{event.highlight.value}</p>
-                  <p className="timeline-big-label">
-                    {event.highlight.label}
-                    <span>{event.highlight.detail}</span>
-                  </p>
-                </div>
-              )}
+            {event.findings && (
+              <dl className="event-findings" data-reveal>
+                {event.findings.map((row) => (
+                  <div key={row.channel}>
+                    <dt>{row.channel}</dt>
+                    <dd>{row.result}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
-              {event.stats && (
-                <div className="timeline-stats" data-odometer>
-                  <Stats items={event.stats} />
-                </div>
-              )}
-
-              {event.findings && (
-                <table className="findings">
-                  <caption className="sr-only">
-                    What each platform was best for
-                  </caption>
-                  <thead>
-                    <tr>
-                      {event.findings.map((row) => (
-                        <th scope="col" key={row.channel}>
-                          {row.channel}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      {event.findings.map((row) => (
-                        <td key={row.channel}>{row.result}</td>
-                      ))}
-                    </tr>
-                  </tbody>
-                </table>
-              )}
-
-              {grid.length > 0 && (
-                <div
-                  className={`timeline-photos timeline-photos--${
-                    grid.length % 3 === 0 ? 3 : 2
-                  }`}
-                >
-                  {grid.map((photo) => (
-                    <div className="media media--4x3" key={photo.src}>
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 734px) 50vw, 300px"
-                        style={{ objectPosition: photo.position ?? "center" }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-              {event.credit && (
-                <p className="caption timeline-credit">{event.credit}</p>
-              )}
-            </article>
-          </li>
+            {grid.length > 0 && (
+              <div
+                className={`event-photos event-photos--${
+                  grid.length % 3 === 0 ? 3 : 2
+                }`}
+                data-reveal
+              >
+                {grid.map((photo) => (
+                  <div className="media media--4x3" key={photo.src}>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 734px) 50vw, 320px"
+                      style={{ objectPosition: photo.position ?? "center" }}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+            {event.credit && <p className="event-credit">{event.credit}</p>}
+          </section>
         )
       })}
-      <li className="timeline-item" id="next" data-slide>
-        <span className="timeline-dot timeline-dot--open" aria-hidden="true" />
-        <article className="tile timeline-tile">
-          <p className="timeline-meta">
-            <time>{next.date ?? "Next"}</time>
-            <span className="chip">Next event</span>
-          </p>
-          <h2 className="timeline-title">{next.title ?? "Next event"}</h2>
-          <p className="body">
-            {next.title
-              ? "We'll post what happened here afterwards."
-              : "We'll add the next event after it happens."}
-          </p>
-        </article>
-      </li>
-    </ol>
+      <section className="event" id="next">
+        <p className="event-date" data-reveal>
+          {next.date ?? "Next"}
+        </p>
+        <h2 className="event-title" data-reveal>
+          {next.title ?? "Next event"}
+        </h2>
+        <p className="event-body" data-reveal>
+          {next.title
+            ? "We'll post what happened here afterwards."
+            : "We'll add the next event after it happens."}
+        </p>
+      </section>
+    </div>
   )
 }

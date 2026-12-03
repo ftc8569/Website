@@ -579,7 +579,7 @@ a.tile:hover {
   text-decoration: none;
 }
 .nav-brand img {
-  width: 24px;
+  width: auto;
   height: 24px;
 }
 .nav-brand span {
@@ -854,16 +854,6 @@ main {
   max-width: 40ch;
   margin-inline: auto;
 }
-.hero-model {
-  position: relative;
-  width: min(100%, 900px);
-  height: clamp(320px, 52vw, 520px);
-  margin: 40px auto 0;
-}
-.hero-stats {
-  max-width: 900px;
-  margin: 40px auto 0;
-}
 @media (max-width: 734px) {
   .hero-home {
     padding: 56px 0 56px;
@@ -940,46 +930,6 @@ main {
 }
 
 /* ---------------------------------------------------------------- 3D */
-
-.robot3d {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-.robot3d-viewport {
-  position: absolute;
-  inset: 0;
-}
-.robot3d-poster,
-.robot3d-stage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.robot3d-poster {
-  object-fit: contain;
-  pointer-events: none;
-  transition: opacity 700ms ease;
-}
-.robot3d-stage {
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 900ms ease;
-}
-.robot3d-stage canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-.robot3d--live .robot3d-stage {
-  pointer-events: auto;
-  opacity: 1;
-}
-.robot3d--live .robot3d-poster {
-  opacity: 0;
-}
 
 /* ------------------------------------------------------------ gallery */
 
@@ -1061,15 +1011,14 @@ main {
 
 /* -------------------------------------------------------------- reveal */
 
-/* Content is visible without JS; the shell arms reveals only once ready. */
+/* Content is visible without JS; the shell arms reveals only once ready.
+   Never hidden or dimmed: it only settles 12px upward in 350ms, triggered
+   before it reaches the screen. */
 .reveal-ready [data-reveal]:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
 }
 .reveal-ready [data-reveal] {
-  transition:
-    opacity 500ms var(--ease),
-    transform 500ms var(--ease);
+  transition: transform 350ms var(--ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1091,227 +1040,6 @@ main {
 /* ===================================================== page components */
 
 /* ----- 3D viewer controls */
-.robot3d-chip {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  z-index: 2;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(29, 29, 32, 0.85);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 500;
-  pointer-events: none;
-  transform: translateX(-50%);
-  transition: opacity 400ms ease;
-}
-.robot3d-chip[data-hidden] {
-  opacity: 0;
-}
-.robot3d-zoom {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 2;
-  display: flex;
-  gap: 8px;
-}
-.robot3d-zoom button {
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(29, 29, 32, 0.85);
-  color: var(--text);
-  font: inherit;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-}
-.robot3d-zoom button:hover {
-  background: #2c2c30;
-}
-.robot3d-status {
-  position: absolute;
-  inset: auto 0 -28px;
-  color: var(--text-2);
-  font-size: 13px;
-  text-align: center;
-}
-
-/* ----- Season timeline */
-.timeline {
-  position: relative;
-  margin: 0;
-  padding: 0 0 0 40px;
-  list-style: none;
-}
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 7px;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.16);
-}
-.timeline-item {
-  position: relative;
-}
-.timeline-item + .timeline-item {
-  margin-top: 24px;
-}
-.timeline-dot {
-  position: absolute;
-  top: 44px;
-  left: -40px;
-  width: 15px;
-  height: 15px;
-  border: 3px solid var(--bg);
-  border-radius: 50%;
-  background: var(--text);
-}
-.timeline-dot--open {
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1.5px var(--text-2);
-}
-.timeline-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-2);
-  font-size: var(--fs-caption);
-  font-weight: 600;
-}
-.timeline-title {
-  margin-top: 12px;
-  font-size: 32px;
-  line-height: 1.12;
-}
-.timeline-tile .body {
-  margin-top: 10px;
-  max-width: 60ch;
-}
-.timeline-highlight {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 8px 20px;
-  margin-top: 32px;
-}
-.timeline-big {
-  color: var(--accent);
-  font-size: clamp(72px, 12vw, 120px);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-}
-.timeline-big-label {
-  padding-bottom: 6px;
-  color: var(--text);
-  font-size: 19px;
-  font-weight: 600;
-}
-.timeline-big-label span {
-  display: block;
-  margin-top: 4px;
-  color: var(--text-2);
-  font-size: var(--fs-caption);
-  font-weight: 400;
-}
-.timeline-stats {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--hairline);
-}
-.timeline-stats .stats dd {
-  font-size: 32px;
-}
-.timeline-photos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 28px;
-}
-.timeline-photos--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.timeline-photos .media {
-  border-radius: var(--radius-small);
-}
-.timeline-photos .media:only-child {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
-}
-.timeline-credit {
-  margin-top: 12px;
-}
-@media (max-width: 734px) {
-  .timeline {
-    padding-left: 28px;
-  }
-  .timeline::before {
-    left: 5px;
-  }
-  .timeline-dot {
-    left: -28px;
-    top: 36px;
-    width: 11px;
-    height: 11px;
-    border-width: 2px;
-  }
-  .timeline-title {
-    font-size: 26px;
-  }
-  .timeline-photos,
-  .timeline-photos--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .timeline-stats .stats {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-}
-
-.findings {
-  width: 100%;
-  margin-top: 24px;
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  overflow: hidden;
-  border-radius: var(--radius-small);
-  background: var(--surface);
-}
-.findings th,
-.findings td {
-  padding: 14px 16px;
-  text-align: left;
-  vertical-align: top;
-}
-.findings th {
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  border-bottom: 1px solid var(--hairline);
-}
-.findings td {
-  color: var(--text-2);
-  font-size: var(--fs-caption);
-}
-.findings th + th,
-.findings td + td {
-  border-left: 1px solid var(--hairline);
-}
-@media (max-width: 480px) {
-  .findings th,
-  .findings td {
-    padding: 12px 10px;
-  }
-}
 
 /* ----- Robot */
 .robot-hero-render {
@@ -1971,8 +1699,6 @@ main {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Fine horizontal noise for brushed aluminium. */
   --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.002 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
-  /* Foam field tile with interlocking (dovetail) edges, 120px square. */
-  --field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 .5h20l4 6h12l4-6h40l4 6h12l4-6h20M.5 0v20l6 4v12l-6 4v40l6 4v12l-6 4v20' fill='none' stroke='%23fff' stroke-opacity='.05'/%3E%3C/svg%3E");
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2064,13 +1790,6 @@ body::after {
   );
 }
 
-/* Foam field tiles, very faint, for the Season page. */
-.tex-field {
-  background-color: var(--bg);
-  background-image: var(--field);
-  background-size: 120px 120px;
-}
-
 /* Perforated aluminium channel: rows of holes on a grid. */
 .perf-band {
   height: 28px;
@@ -2092,22 +1811,6 @@ body::after {
   background-size: 24px 24px;
 }
 
-/* Gaffer tape strips with torn ends. One per page. */
-.tape {
-  position: absolute;
-  z-index: 3;
-  width: var(--tape-w, 132px);
-  height: 30px;
-  pointer-events: none;
-  transform: rotate(var(--tape-r, -4deg));
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
-}
-.tape svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 /* ===================================================== motion helpers */
 
 /* Line-by-line headline reveal (JS splits lines; no-JS shows text). */
@@ -2119,27 +1822,6 @@ body::after {
 }
 .line-inner {
   display: block;
-}
-
-/* Odometer digits. */
-.odo {
-  display: inline-flex;
-  overflow: hidden;
-  vertical-align: top;
-  line-height: 1.1;
-}
-.odo-col {
-  display: inline-block;
-  height: 1.1em;
-  overflow: hidden;
-}
-.odo-col > span {
-  display: block;
-  transition: transform 900ms var(--ease-out);
-}
-.odo-col > span > span {
-  display: block;
-  height: 1.1em;
 }
 
 /* Parallax photo frames: the image is slightly larger than its frame. */
@@ -2187,18 +1869,6 @@ body::after {
     transform 400ms var(--ease-out);
 }
 
-/* Section progress inside the local nav. */
-.localnav-progress {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  width: 100%;
-  background: var(--accent);
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left;
-}
-
 /* Page transitions: crossfade, with the page title morphing. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -2243,117 +1913,6 @@ body::after {
   pointer-events: none;
   background: #0b0b0c;
   mix-blend-mode: lighten;
-}
-
-/* ---------------------------------------------------------- Home hero */
-/* Sticky instead of a JS pin: the extra 120vh exists from first paint. */
-/* A real spacer, not padding: a sticky child can only travel through its
-   parent's content box. */
-.explode-track::after {
-  content: "";
-  display: block;
-  height: 120vh;
-}
-.explode {
-  position: sticky;
-  top: 56px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .explode-track::after {
-    display: none;
-  }
-  .explode {
-    position: relative;
-    top: auto;
-  }
-}
-.explode .hero-model {
-  transform-origin: center;
-}
-.explode-box {
-  position: relative;
-}
-/* Layers start stacked and invisible behind the model, so switching motion
-   on never moves anything. Reduced motion gets a plain row instead. */
-.explode-layers {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: none;
-}
-.explode-layer {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: clamp(130px, 20vw, 230px);
-  margin: calc(clamp(130px, 20vw, 230px) * -0.4) 0 0
-    calc(clamp(130px, 20vw, 230px) * -0.5);
-  padding: 12px;
-  border-radius: var(--radius-photo);
-  background: rgba(26, 26, 29, 0.92);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 16px 40px -16px rgba(0, 0, 0, 0.8);
-  opacity: 0;
-}
-.explode-layer img {
-  width: 100%;
-  height: auto;
-  max-height: 140px;
-  object-fit: contain;
-}
-.explode-label {
-  position: relative;
-  padding-top: 4px;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-}
-@media (prefers-reduced-motion: reduce) {
-  .explode-layers {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    max-width: 900px;
-    margin: 24px auto 0;
-  }
-  .explode-layer {
-    position: static;
-    width: auto;
-    margin: 0;
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 734px) {
-  .explode-layers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.explode-label::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  width: 1px;
-  height: 8px;
-  background: var(--accent);
-}
-
-.hero-stats.tex-alu {
-  padding: 28px 24px 24px;
-  border-radius: var(--radius-tile);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.hero-stats .stats--strip {
-  padding-top: 0;
-  border-top: 0;
 }
 
 /* --------------------------------------------- Latest: fanned photo stack */
@@ -2582,49 +2141,6 @@ body::after {
   }
 }
 
-/* --------------------------------------------------- Season additions */
-.tex-field-section {
-  background-color: var(--bg);
-  background-image: var(--field);
-  background-size: 120px 120px;
-}
-.timeline-tile {
-  overflow: visible;
-}
-.timeline-lead {
-  margin-top: 24px;
-}
-[data-parallax] img {
-  height: 116% !important;
-  top: -8% !important;
-}
-.timeline-highlight {
-  position: relative;
-  isolation: isolate;
-  padding: 24px;
-  margin-left: -24px;
-  margin-right: -24px;
-  overflow: hidden;
-  border-radius: var(--radius-photo);
-}
-.timeline-scoreboard {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.18;
-  transform: scale(1.35);
-}
-.timeline-scoreboard img {
-  object-fit: cover;
-  filter: blur(1px) brightness(0.9);
-}
-.timeline-scoreboard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, rgba(20, 20, 22, 0.2), #141416 80%);
-}
-
 /* ------------------------------------------------- Robot: pairs, turn */
 .pair {
   display: grid;
@@ -2729,9 +2245,9 @@ body::after {
 }
 .media--diagram svg {
   position: absolute;
-  inset: 24px;
-  width: calc(100% - 48px);
-  height: calc(100% - 48px);
+  inset: 16px;
+  width: calc(100% - 32px);
+  height: calc(100% - 32px);
 }
 .code-tile {
   margin: 0;
@@ -2952,5 +2468,749 @@ body::after {
   .page-hero .eyebrow,
   .page-hero .subhead {
     text-shadow: none;
+  }
+}
+
+/* =====================================================================
+ * Inner-page heroes fill the first screen too.
+ * ===================================================================== */
+.page-hero {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+}
+.page-hero--tall {
+  --hero-h: auto;
+}
+.collage-hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--nav-h));
+}
+@media (max-width: 734px) {
+  /* Photo grows to fill whatever the text below it leaves. */
+  .page-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: calc(100svh - var(--nav-h));
+  }
+  .page-hero-media {
+    flex: 1;
+    min-height: 40svh;
+    aspect-ratio: auto;
+  }
+}
+
+/* Anchors land below the main bar and the local nav. */
+section[id],
+.event[id],
+article[id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--localnav-h) + 16px);
+}
+
+/* =====================================================================
+ * Navigation states: inactive links readable, current page clearly marked.
+ * ===================================================================== */
+.nav-links a {
+  color: #d2d2d7;
+}
+.nav-links a:hover {
+  color: #fff;
+}
+.nav-links a[aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 16px;
+}
+
+/* Local nav like Apple product pages: page name left, links right. */
+.localnav {
+  height: 52px;
+  background: rgba(0, 0, 0, 0.72);
+}
+.localnav-title {
+  font-size: 21px;
+}
+.localnav-links {
+  flex: 1;
+  justify-content: flex-end;
+  gap: 24px;
+}
+.localnav-links a {
+  color: #d2d2d7;
+  font-size: 13px;
+}
+.localnav-links a:hover {
+  color: #fff;
+}
+:root {
+  --localnav-h: 52px;
+}
+
+/* =====================================================================
+ * Season: open full-width events, no cards, space between them.
+ * ===================================================================== */
+.events {
+  padding-bottom: 40px;
+}
+.event {
+  width: min(100% - 2 * var(--gutter), var(--w-text));
+  margin-inline: auto;
+  padding-top: 160px;
+}
+.event-date {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.event-title {
+  margin: 8px 0 16px;
+  font-size: clamp(40px, 5.5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.event-body {
+  max-width: 680px;
+  color: var(--text-3);
+  font-size: 21px;
+  line-height: 1.4;
+}
+.event-lead {
+  margin-top: 48px;
+  border-radius: 18px;
+}
+.event-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 40px;
+  margin: 64px 0 0;
+}
+.event-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.event-stat dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.event-stat dt {
+  margin-top: 6px;
+  color: var(--text-3);
+  font-size: 17px;
+}
+.event-stat--hero {
+  grid-column: 1 / -1;
+}
+.event-stat--hero dd {
+  color: var(--accent);
+  font-size: clamp(80px, 12vw, 120px);
+  line-height: 0.95;
+}
+.event-stat--hero dt {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 600;
+}
+.event-stat--hero dt span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: 17px;
+  font-weight: 400;
+}
+.event-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin: 48px 0 0;
+}
+.event-findings dt {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.event-findings dd {
+  margin: 4px 0 0;
+  color: var(--text-3);
+  font-size: 17px;
+}
+.event-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 48px;
+}
+.event-photos--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.event-photos .media {
+  border-radius: 14px;
+}
+.event-credit {
+  margin-top: 16px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+@media (max-width: 734px) {
+  .event {
+    padding-top: 112px;
+  }
+  .event-body {
+    font-size: 19px;
+  }
+  .event-stat dd {
+    font-size: 44px;
+  }
+  .event-findings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .event-photos,
+  .event-photos--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+/* Sponsor band: compact, with the pause button tucked top-right instead of
+   reserving a row under the logos, and a normal gap to the next section. */
+.sponsors-band {
+  padding-top: 56px;
+  padding-bottom: 0;
+}
+.sponsors-band .marquee {
+  padding-bottom: 0;
+}
+.sponsors-band .marquee-toggle {
+  top: -40px;
+  right: 0;
+  bottom: auto;
+}
+.sponsors-band + .section {
+  padding-top: 88px;
+}
+#support .marquee {
+  padding-bottom: 0;
+}
+#support .marquee-toggle {
+  top: -44px;
+  right: 0;
+  bottom: auto;
+}
+/* The mask and clipping live on the logo window, so the pause button
+   outside it is never faded or cut off. */
+.marquee {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.marquee-window {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+/* Gallery captions. */
+.strip-item figure {
+  margin: 0;
+}
+.strip-caption {
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.section--gallery {
+  padding-top: 88px;
+}
+
+/* People grids: fixed card width, last row centered instead of leaving a
+   hole on the right. */
+.roster-grid.grid--4 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.roster-grid.grid--4 > * {
+  flex: 0 0 calc((100% - 3 * 16px) / 4);
+  min-width: 0;
+}
+@media (max-width: 1068px) {
+  .roster-grid.grid--4 > * {
+    flex-basis: calc((100% - 2 * 16px) / 3);
+  }
+}
+@media (max-width: 734px) {
+  .roster-grid.grid--4 > * {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+}
+
+/* Robot page hero: the render fits on the first screen. */
+.robot-hero-render img {
+  /* Explicit width so the box is sized before the image loads (no shift). */
+  width: min(100%, max(240px, calc(100svh - 430px)));
+  height: auto;
+  aspect-ratio: 719 / 718;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+/* Equation at a readable size. */
+.math-big .katex {
+  font-size: 1.5em;
+}
+
+/* Outreach: places we've been, as a plain list. */
+.places {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+  margin: 0;
+}
+.places dt {
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.places dd {
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 17px;
+  line-height: 1.45;
+}
+@media (max-width: 734px) {
+  .places {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+/* 404 */
+.not-found {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--nav-h));
+  text-align: center;
+}
+.not-found h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+}
+.not-found .subhead {
+  max-width: 32em;
+  margin-inline: auto;
+}
+
+/* Mentors: smaller cards than students (their photos are 320px files),
+   six to a row on desktop, last row centered. */
+.mentor-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px 16px;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.mentor-grid > * {
+  flex: 0 0 calc((100% - 5 * 16px) / 6);
+  min-width: 0;
+}
+.person--mentor .person-name {
+  font-size: 15px;
+}
+.person-lead {
+  color: var(--text);
+  font-weight: 600;
+}
+@media (max-width: 1068px) {
+  .mentor-grid > * {
+    flex-basis: calc((100% - 3 * 16px) / 4);
+  }
+}
+@media (max-width: 734px) {
+  .mentor-grid {
+    gap: 20px 12px;
+  }
+  .mentor-grid > * {
+    flex-basis: calc((100% - 2 * 12px) / 3);
+  }
+  .person--mentor .person-name {
+    font-size: 14px;
+  }
+}
+
+/* Live 3D model (robot-viewer.tsx) in the home hero. */
+.robot3d-viewport {
+  position: absolute;
+  inset: 0;
+}
+.robot3d-poster,
+.robot3d-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.robot3d-poster {
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}
+.robot3d-stage {
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.robot3d-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.robot3d--live .robot3d-stage {
+  pointer-events: auto;
+  opacity: 1;
+}
+.robot3d--live .robot3d-poster {
+  opacity: 0;
+}
+.robot3d-chip {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  z-index: 2;
+  color: var(--text-2);
+  font-size: 13px;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 400ms ease;
+}
+.robot3d-chip[data-hidden] {
+  opacity: 0;
+}
+.robot3d-zoom {
+  position: absolute;
+  right: -2%;
+  bottom: -6%;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.robot3d-zoom button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.robot3d-zoom button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.robot3d {
+  position: absolute;
+  inset: 0;
+}
+.robot3d-chip {
+  bottom: 4px;
+  white-space: nowrap;
+}
+.robot3d-zoom {
+  right: 0;
+  bottom: 0;
+}
+@media (max-width: 834px) {
+  .robot3d-zoom {
+    top: 0;
+    bottom: auto;
+  }
+}
+
+/* =====================================================================
+ * Home hero: the Worlds robot as a live 3D model in the middle of the
+ * first screen (cad-hero.tsx). No frames or borders, one soft glow.
+ * ===================================================================== */
+.cad-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  padding: clamp(28px, 5vh, 56px) 16px clamp(24px, 4vh, 48px);
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(ellipse 70% 60% at 50% 55%, #1c1c1f 0%, #000 72%);
+}
+.cad-hero-head {
+  max-width: 760px;
+}
+.cad-hero-head h1 {
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.cad-hero-head .subhead {
+  max-width: 34em;
+  margin: 12px auto 0;
+}
+.cad-hero-model {
+  position: relative;
+  flex: 1 1 auto;
+  width: min(100%, 1000px);
+  min-height: 340px;
+  max-height: 720px;
+  margin: 0 0 8px;
+}
+.cad-hero-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: min(100%, 720px);
+}
+.cad-hero-foot .actions {
+  justify-content: center;
+  margin-top: 0;
+}
+.cad-hero-foot .stats {
+  width: 100%;
+  gap: 16px;
+}
+.cad-hero-foot .stats dd {
+  font-size: 28px;
+}
+.cad-hero-foot .stats dt {
+  font-size: 13px;
+}
+@media (max-width: 734px) {
+  .cad-hero-model {
+    min-height: 0;
+    height: 44svh;
+    flex: 0 0 auto;
+  }
+  .cad-hero-foot {
+    gap: 22px;
+  }
+  .cad-hero-foot .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cad-hero-foot .stats dd {
+    font-size: 22px;
+  }
+  .cad-hero-foot .stats dt {
+    font-size: 12px;
+  }
+}
+
+/* =====================================================================
+ * "Inside the robot" (parts-reveal.tsx): the stage stays on screen while
+ * each subsystem pops up in the middle, one at a time.
+ * ===================================================================== */
+.parts {
+  position: relative;
+  background: #000;
+}
+.parts-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 16px 32px;
+}
+.parts-head {
+  text-align: center;
+}
+.parts-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+  width: min(100%, 1100px);
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.part-media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+.part-media img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.part-copy h3 {
+  font-size: var(--fs-h3);
+}
+.part-copy .body {
+  max-width: 34em;
+  margin: 8px auto 0;
+}
+.parts-nav {
+  display: none;
+}
+
+/* With motion: one part at a time on a stage that stays put. This layout
+   is there from the first paint, so loading the motion code moves
+   nothing. */
+@media (prefers-reduced-motion: no-preference) {
+  .parts {
+    height: calc(100vh + var(--parts, 5) * 50vh);
+    height: calc(100svh + var(--parts, 5) * 50svh);
+  }
+  .parts-stage {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    height: calc(100svh - var(--nav-h));
+    padding: clamp(32px, 6vh, 72px) 16px clamp(24px, 4vh, 40px);
+  }
+  .parts-list {
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    width: min(100%, 1100px);
+    margin-top: clamp(16px, 3vh, 32px);
+  }
+  .part {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    text-align: left;
+  }
+  .part:not(:first-child) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .part-media {
+    height: 100%;
+    max-height: 520px;
+    aspect-ratio: auto;
+  }
+  .part-media img {
+    width: min(100%, 560px);
+    filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.7));
+  }
+  .part-copy .body {
+    margin-left: 0;
+  }
+  /* Jump controls: a dot per part, plus Skip past the whole section. */
+  .parts-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .parts-dots {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .parts-dots button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .parts-dots button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    transition:
+      background 300ms ease,
+      transform 300ms ease;
+  }
+  .parts-dots button:hover::before {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .parts-dots button[data-active]::before {
+    background: var(--text);
+    transform: scale(1.3);
+  }
+  .parts-skip {
+    min-height: 28px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-2);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .parts-skip:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--text);
+  }
+}
+@media (max-width: 734px) {
+  .parts-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 834px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px;
+    text-align: center;
+  }
+  .part-media {
+    max-height: none;
+  }
+  .part-media img {
+    width: min(100%, 420px);
+  }
+  .part-copy .body {
+    margin-inline: auto;
+    font-size: 15px;
   }
 }

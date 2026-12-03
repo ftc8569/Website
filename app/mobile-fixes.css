@@ -1,0 +1,72 @@
+/* Phone usability overrides. Loaded after globals.css; equal specificity
+   wins by source order, so these rules intentionally repeat selectors. */
+
+/* 1. Tap targets: at least 44px tall. */
+.footer-email {
+  display: inline-block;
+  margin-top: 0;
+  padding: 12px 0;
+}
+.nav-brand {
+  min-height: 44px;
+}
+.fade-toggle {
+  width: 44px;
+  height: 44px;
+}
+.marquee-toggle {
+  height: 44px;
+  min-width: 44px;
+}
+
+@media (max-width: 734px) {
+  /* 2. Pause button sits below the sponsor logos instead of over headings. */
+  .marquee-toggle {
+    position: static;
+    display: flex;
+    width: max-content;
+    margin: 16px auto 0;
+  }
+
+  /* 4. Local nav is 44px tall on phones; keep scroll offsets in sync. */
+  .localnav {
+    height: 44px;
+  }
+  :root {
+    --localnav-h: 44px;
+  }
+
+  /* 6. Small text bumped to readable sizes. */
+  .localnav-links a {
+    font-size: 14px;
+  }
+  .footer-col h2 {
+    font-size: 13px;
+  }
+  .footer-col a {
+    font-size: 14px;
+  }
+  .chip {
+    font-size: 13px;
+  }
+}
+
+/* 3. Long words in media tile titles must wrap at 360px. */
+.tile--media .tile-copy h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Keep the pause button hidden for reduced-motion users (the display: flex
+   above would otherwise override globals.css). */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-toggle {
+    display: none;
+  }
+}
+
+/* 5. Balanced line breaks for headings. */
+.headline,
+.page-hero h1,
+.not-found h1 {
+  text-wrap: balance;
+}

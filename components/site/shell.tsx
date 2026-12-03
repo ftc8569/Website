@@ -25,20 +25,40 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           }
         }
       },
-      { threshold: 0.01, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0, rootMargin: "0px 0px 15% 0px" }
     )
     const attach = () => {
       document
         .querySelectorAll("[data-reveal]:not(.is-visible)")
         .forEach((node) => {
-          const bounds = node.getBoundingClientRect()
-          if (bounds.top < window.innerHeight && bounds.bottom > 0)
+          // Anything at or above the viewport is shown right away.
+          if (node.getBoundingClientRect().top < window.innerHeight)
             node.classList.add("is-visible")
           else observer.observe(node)
         })
     }
     attach()
     document.documentElement.classList.add("reveal-ready")
+
+    // Fast or smooth scrolling can carry an element from below the viewport
+    // to above it between observer checks, so it never "intersects" and would
+    // stay hidden. On scroll, reveal anything the reader has already reached.
+    let frame = 0
+    const sweep = () => {
+      frame = 0
+      document
+        .querySelectorAll("[data-reveal]:not(.is-visible)")
+        .forEach((node) => {
+          if (node.getBoundingClientRect().top < window.innerHeight * 1.15) {
+            node.classList.add("is-visible")
+            observer.unobserve(node)
+          }
+        })
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(sweep)
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
     const mutations = new MutationObserver(attach)
     mutations.observe(
       document.getElementById("main-content") ?? document.body,
@@ -50,6 +70,8 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     return () => {
       observer.disconnect()
       mutations.disconnect()
+      window.removeEventListener("scroll", onScroll)
+      cancelAnimationFrame(frame)
     }
   }, [pathname])
 

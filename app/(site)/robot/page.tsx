@@ -13,7 +13,6 @@ import {
   worldsSystems
 } from "@/components/home/content"
 import FeaSlider from "@/components/site/fea-slider"
-import Tape from "@/components/site/tape"
 import { LocalNav, PageTitle, SectionHead, Stats } from "@/components/site/ui"
 
 /*
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
 /* The three Worlds tiles shown in full; the rest stay in the data file. */
 const WORLDS_FEATURED = [
   "Vectoring intake",
-  "FEA-optimised chassis",
+  "FEA-optimized chassis",
   "Ranking-point strategy"
 ]
 
@@ -90,14 +89,14 @@ export default function RobotPage() {
       />
 
       {/* ------------------------------------------------------------ EBK */}
-      <section id="ebk" className="section tex-cad">
+      <section id="ebk" className="section">
         <div className="wrap--media">
           <SectionHead
             eyebrow={`States robot · ${ROBOT_SEASON}`}
             title={robotName}
-            sub="Eight motors and six servos around a Geneva colour sorter. We modelled every part in CAD before anything was cut, then made it in the NCSSM FabLab."
+            sub="Eight motors and six servos around a Geneva color sorter. We modeled every part in CAD before anything was cut, then made it in the NCSSM FabLab."
           />
-          <div className="spec tex-alu" data-reveal data-odometer>
+          <div className="spec" data-reveal>
             <div className="media media--square media--render spec-render">
               <Image
                 src="/cad/robot-full.webp"
@@ -154,7 +153,7 @@ export default function RobotPage() {
       </section>
 
       {/* ------------------------------------------------------ Iteration */}
-      <section id="iteration" className="section section--surface tex-cad">
+      <section id="iteration" className="section section--surface">
         <div className="wrap--media">
           <SectionHead
             title="Nothing worked the first time."
@@ -192,18 +191,14 @@ export default function RobotPage() {
       </section>
 
       {/* --------------------------------------------------------- Worlds */}
-      <section id="worlds" className="section tex-cad">
+      <section id="worlds" className="section">
         <div className="wrap--media">
           <SectionHead
             eyebrow={`Worlds robot · ${ROBOT_SEASON}`}
             title="We tore it down and started again."
             sub={worldsIntro}
           />
-          <div className="tile worlds-hero" data-reveal data-odometer>
-            <Tape
-              color="pink"
-              style={{ top: -12, right: 48, ["--tape-r" as string]: "4deg" }}
-            />
+          <div className="tile worlds-hero" data-reveal>
             <div className="media media--4x3 media--render">
               <Image
                 src="/worlds/bot-iso.webp"

@@ -65,15 +65,11 @@ Defined at the end of `app/globals.css`.
 
 - **Grain:** static SVG noise over the whole page at 4%, normal blend
   (overlay and soft-light do nothing on pure black). Off under reduced motion.
-- **CAD grid** (`.tex-cad`): 8px/40px blueprint grid, radially masked, behind
-  Robot and Software sections.
+- **CAD grid** (`.tex-cad`): 8px/40px blueprint grid, radially masked.
+  Currently unused; the Home hero uses a darkened field photo instead.
 - **Brushed aluminium** (`.tex-alu`): stat strips and the spec grid,
   #141416 → #1a1a1d.
 - **Perforated channel** (`.perf-band`, footer): rows of holes.
-- **Field tiles** (`.tex-field-section`): foam-tile edges behind the Season
-  timeline.
-- **Gaffer tape** (`components/site/tape.tsx`): one strip per page, on an edge
-  away from text.
 - **Tiles**: 1px lit top edge plus a soft shadow.
 
 ## Images and contrast
@@ -93,31 +89,37 @@ Defined at the end of `app/globals.css`.
 ## Motion
 
 GSAP + ScrollTrigger + Lenis (≈52KB gzip), loaded only after the visitor's
-first scroll, touch, key or pointer move (`components/motion/load.ts`), so
-they never block page load. Easing `expo.out`, 400–900ms. Everything is off
-under `prefers-reduced-motion`; content is always visible without JS.
+first scroll, touch, key or pointer move (`components/motion/load.ts`).
+Everything is off under `prefers-reduced-motion`; content is always visible
+without JS.
 
-- Home hero: the robot is `position: sticky` for 120vh (no JS pin, so no layout
-  shift). It turns half a turn, then the four subsystem CAD renders fly out
-  with labels and come back. The GLB is a single mesh, so the explode uses
-  renders, not the model's parts.
-- Headlines (`SplitHeading`) slide up line by line; stats (`Odometer`) roll
-  digit by digit. Both are React components, never DOM rewrites, and leave
-  anything already on screen at load untouched.
-- Home gallery pins and scrolls sideways (desktop); a swipe row elsewhere.
-- Parallax photos, slide-in timeline events, sequenced iteration rows with
-  self-drawing arrows, a self-drawing state machine, equation rows, code
-  lines highlighted on scroll, NC map dots, blur-to-sharp portraits.
-- Spotlight + 2–3° tilt on hover tiles, magnetic primary buttons, a progress
-  line in the local nav, and title morphs between pages (React
-  `<ViewTransition>`).
+- Content is never hidden or dimmed while you scroll. Fade-ups only settle
+  12px upward in 350ms, are triggered before they reach the screen, and a
+  scroll sweep catches anything a fast scroll skipped.
+- Numbers are plain text. No rolling digits, no split-line headline reveals,
+  no self-drawing diagrams.
+- Home hero: the Worlds robot as a live 3D model in the middle of the first
+  screen. Drag to turn, pinch, Ctrl/Cmd + scroll or the buttons to zoom,
+  Shift-drag to move, reset button or double-click to recenter. On phones a
+  vertical swipe still scrolls the page; a sideways drag turns the model.
+  three.js and the 1.6 MB model load only after the first interaction.
+- "Inside the robot": a stage held in place (CSS sticky) while each Worlds
+  subsystem render pops up in the middle, one at a time, with its name and
+  what it does. Under reduced motion it is a plain grid.
+- Home gallery pins and scrolls sideways (desktop) with a caption under every
+  photo; a swipe row on phones.
+- Parallax photos, slow zoom on the featured blog image, code lines
+  highlighted on scroll, spotlight + slight tilt on hover tiles, magnetic
+  primary buttons, and title morphs between pages (React `<ViewTransition>`).
 - Crossfading tiles and the sponsor marquee pause off-screen, on hover, and
   have a pause button.
 
-The home 3D model loads only when near the viewport and after first input,
-auto-rotates slowly until touched, and never captures the scroll wheel. Zoom
-is pinch, the +/− buttons or the keyboard. Reduced motion, Save-Data and
-2G/3G connections keep the poster image.
+Decoration is kept to a minimum: no tape, no background patterns on inner
+pages, no progress bars. Pink is for buttons, links and one highlight number.
+
+## Spelling
+
+US English throughout (color, modeled, optimized, organization).
 
 ## Copy
 

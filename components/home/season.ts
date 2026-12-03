@@ -74,7 +74,7 @@ export const seasonEvents: SeasonEvent[] = [
       },
       {
         src: "/season/kickoff-mech-bracket.webp",
-        alt: "A presenter pointing at a simulated bracket coloured by stress",
+        alt: "A presenter pointing at a simulated bracket colored by stress",
         position: "50% 35%"
       },
       {
@@ -121,9 +121,9 @@ export const seasonEvents: SeasonEvent[] = [
       { value: "80", label: "hive points in one match" }
     ],
     lead: {
-      src: "/season/ri5w-robot-red.jpg",
-      alt: "Our robot with its red number plate on the field at the scrimmage",
-      position: "50% 62%"
+      src: "/season/ri5w-huddle.jpg",
+      alt: "Team members checking a robot number card at the field table before a match",
+      position: "50% 35%"
     },
     scoreboard: "/season/ri5w-high-score.jpg",
     photos: [
@@ -158,5 +158,40 @@ export const seasonEvents: SeasonEvent[] = [
       }
     ],
     credit: "Photos by Neil"
+  }
+]
+
+/*
+ * The best six photos from our 2026 NCFTC kickoff talks, for the gallery
+ * under the events. The rest of the shoot is in Downloads/Photos/Kickoff.
+ */
+export const kickoffGallery: SeasonPhoto[] = [
+  {
+    src: "/season/kickoff-mech-title.webp",
+    alt: "Our two presenters beside the title slide, Mechanical Optimization for FTC Design",
+    position: "50% 40%"
+  },
+  {
+    src: "/season/kickoff-mech-presenters-close.webp",
+    alt: "Our two presenters talking at the podium",
+    position: "50% 30%"
+  },
+  {
+    src: "/season/kickoff-mech-assembly.webp",
+    alt: "Our two presenters explaining assembly mates in CAD",
+    position: "40% 45%"
+  },
+  {
+    src: "/season/kickoff-mech-safety.webp",
+    alt: "A presenter pointing at the sideplate safety-factor results"
+  },
+  {
+    src: "/season/kickoff-mech-results.webp",
+    alt: "A presenter pointing at the final sideplate stress plot"
+  },
+  {
+    src: "/season/kickoff-questions.webp",
+    alt: "Taking questions in front of our closing slide with the team's Instagram, website and email",
+    position: "center 30%"
   }
 ]

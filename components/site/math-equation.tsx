@@ -1,4 +1,5 @@
 import katex from "katex"
+import "katex/dist/katex.min.css"
 
 import styles from "./math-equation.module.css"
 

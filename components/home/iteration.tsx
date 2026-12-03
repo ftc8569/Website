@@ -22,19 +22,11 @@ export default function Iteration({ tracks }: { tracks: IterationTrack[] }) {
             aria-label={`${track.subsystem} versions`}
             tabIndex={0}
           >
-            <ol className="iteration-steps" data-seq>
+            <ol className="iteration-steps">
               {track.versions.map((version, index) => (
-                <li
-                  className="iteration-step"
-                  key={version.version}
-                  data-seq-item
-                >
+                <li className="iteration-step" key={version.version}>
                   {index > 0 && (
-                    <span
-                      className="iteration-arrow"
-                      aria-hidden="true"
-                      data-arrow
-                    />
+                    <span className="iteration-arrow" aria-hidden="true" />
                   )}
                   <div className="tile iteration-tile">
                     <div className="media media--4x3 media--render turn">

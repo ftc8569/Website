@@ -5,7 +5,7 @@ import { useState } from "react"
 
 /*
  * Drag to compare the sideplate's plain geometry with its stress map. Both
- * sides are the same FEA export; the left one is shown without the colour
+ * sides are the same FEA export; the left one is shown without the color
  * scale so the cut-outs read as the part itself.
  */
 export default function FeaSlider() {

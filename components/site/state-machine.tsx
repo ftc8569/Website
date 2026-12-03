@@ -13,12 +13,7 @@ const STATES = [
 export default function StateMachine() {
   return (
     <div className="media media--4x3 media--diagram">
-      <svg
-        viewBox="0 0 460 220"
-        role="img"
-        aria-labelledby="sm-title"
-        data-draw
-      >
+      <svg viewBox="0 0 460 230" role="img" aria-labelledby="sm-title">
         <title id="sm-title">
           State machine: one button press moves from idle to intake, index and
           shoot, then back to idle
@@ -29,14 +24,14 @@ export default function StateMachine() {
             viewBox="0 0 10 10"
             refX="9"
             refY="5"
-            markerWidth="7"
-            markerHeight="7"
+            markerWidth="4"
+            markerHeight="4"
             orient="auto-start-reverse"
           >
             <path d="M0 0 L10 5 L0 10 z" fill="#a1a1a6" />
           </marker>
         </defs>
-        <g fill="none" stroke="#a1a1a6" strokeWidth="1.5">
+        <g fill="none" stroke="#a1a1a6" strokeWidth="2.5">
           <path d="M112 92 Q150 50 182 46" markerEnd="url(#sm-arrow)" />
           <path d="M278 46 Q330 52 352 88" markerEnd="url(#sm-arrow)" />
           <path d="M352 132 Q320 172 278 176" markerEnd="url(#sm-arrow)" />
@@ -45,36 +40,28 @@ export default function StateMachine() {
         {STATES.map((state) => (
           <g key={state.id}>
             <rect
-              x={state.x - 46}
-              y={state.y - 20}
-              width="92"
-              height="40"
-              rx="20"
+              x={state.x - 54}
+              y={state.y - 24}
+              width="108"
+              height="48"
+              rx="24"
               fill="none"
               stroke={state.id === "idle" ? "#ff2d7a" : "#f5f5f7"}
-              strokeWidth="1.5"
+              strokeWidth="2.5"
             />
             <text
               x={state.x}
-              y={state.y + 5}
+              y={state.y + 6}
               textAnchor="middle"
               fill="#f5f5f7"
-              fontSize="14"
+              fontSize="18"
               fontWeight="600"
-              data-draw-label
             >
               {state.label}
             </text>
           </g>
         ))}
-        <text
-          x="70"
-          y="70"
-          textAnchor="middle"
-          fill="#a1a1a6"
-          fontSize="11"
-          data-draw-label
-        >
+        <text x="70" y="70" textAnchor="middle" fill="#a1a1a6" fontSize="14">
           one button
         </text>
       </svg>

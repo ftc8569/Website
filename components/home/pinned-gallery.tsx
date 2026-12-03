@@ -61,15 +61,18 @@ export default function PinnedGallery({ photos }: { photos: GalleryPhoto[] }) {
       <ul className="strip-track" tabIndex={0} aria-label="Photo gallery">
         {photos.map((photo) => (
           <li className="strip-item" key={photo.src}>
-            <div className="media media--4x3">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(max-width: 834px) 80vw, 480px"
-                style={{ objectPosition: photo.position ?? "center" }}
-              />
-            </div>
+            <figure>
+              <div className="media media--4x3">
+                <Image
+                  src={photo.src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 834px) 80vw, 480px"
+                  style={{ objectPosition: photo.position ?? "center" }}
+                />
+              </div>
+              <figcaption className="strip-caption">{photo.alt}</figcaption>
+            </figure>
           </li>
         ))}
       </ul>

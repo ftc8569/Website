@@ -7,8 +7,6 @@ import {
   sustainability
 } from "@/components/home/content"
 import Crossfade from "@/components/site/crossfade"
-import NcMap from "@/components/site/nc-map"
-import Tape from "@/components/site/tape"
 import { LocalNav, PageTitle, SectionHead, Stats } from "@/components/site/ui"
 
 const COLLAGE = [
@@ -68,6 +66,22 @@ const PHOTO: Record<string, { alt: string; position: string }> = {
   }
 }
 
+const PLACES = [
+  {
+    name: "Durham",
+    note: "NCSSM, the Durham Main Library, the Museum of Life & Science and the Bull City FLL scrimmage"
+  },
+  { name: "Greensboro", note: "Triad Technos, the FLL team we started" },
+  {
+    name: "Raleigh",
+    note: "The 3rd Southeast Raleigh qualifier, as volunteers"
+  },
+  {
+    name: "Brazil and Romania",
+    note: "Design reviews and programming exchanges with three FTC teams"
+  }
+]
+
 /* Second photos, only where we have a distinct one of the same event. */
 const EXTRA: Record<string, { src: string; alt: string; position?: string }[]> =
   {
@@ -106,10 +120,6 @@ export default function OutreachPage() {
             </p>
           </div>
           <div className="collage" role="group" aria-label="Outreach photos">
-            <Tape
-              color="pink"
-              style={{ top: 2, left: "38%", ["--tape-r" as string]: "-6deg" }}
-            />
             {COLLAGE.map((photo, index) => (
               <div
                 className={`media collage-photo collage-photo--${index}`}
@@ -197,11 +207,16 @@ export default function OutreachPage() {
         <div className="wrap">
           <SectionHead
             title="Where we've been"
-            sub="Every place our outreach copy names, from Durham to Greensboro."
+            sub="From our home in Durham to teams on two other continents."
           />
-          <div data-reveal>
-            <NcMap />
-          </div>
+          <dl className="places" data-reveal>
+            {PLACES.map((place) => (
+              <div key={place.name}>
+                <dt>{place.name}</dt>
+                <dd>{place.note}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -209,7 +224,7 @@ export default function OutreachPage() {
       <section className="section section--surface">
         <div className="wrap">
           <SectionHead title="By the numbers" />
-          <div data-reveal data-odometer>
+          <div data-reveal>
             <Stats items={impactStats} strip />
           </div>
         </div>
@@ -217,14 +232,13 @@ export default function OutreachPage() {
 
       {/* ------------------------------------------------ Sustainability */}
       <section id="sustainability" className="section section--surface">
-        <div className="wrap--media split">
+        <div className="wrap--media">
           <SectionHead
-            align="left"
             eyebrow="Sustainability"
             title="Built to outlast"
             sub="Half the team graduates every year. This is how what we know stays on the team."
           />
-          <div className="grid" data-reveal>
+          <div className="grid grid--2" data-reveal>
             {[docs, ri5w].map(
               (item) =>
                 item && (
