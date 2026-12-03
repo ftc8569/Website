@@ -1,7 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import HeroExplode from "@/components/home/hero-explode"
+import CadHero from "@/components/home/cad-hero"
+import PartsReveal, { type Part } from "@/components/home/parts-reveal"
 import PinnedGallery, {
   type GalleryPhoto
 } from "@/components/home/pinned-gallery"
@@ -15,6 +16,50 @@ const heroStats = [
   { value: "2.5s", label: "Cycle time, down from 8s" },
   { value: "2×", label: "Scoring rate of our States robot" },
   { value: "3", label: "Artifacts held at once" }
+]
+
+/* The Worlds robot's subsystems, from the Robot page's Worlds section. */
+const parts: Part[] = [
+  {
+    name: "Flywheel shooter",
+    detail:
+      "Two 6000 RPM motors drive two steel flywheels under a hood with 36° of travel. Steel over aluminum gave us steady RPM and sub-second recovery between shots.",
+    src: "/worlds/shooter-hood.webp",
+    w: 660,
+    h: 329
+  },
+  {
+    name: "Bearing stack turret",
+    detail:
+      "The turret spins on a bearing stack with nothing below it adding friction. Two Axon servos turn it, which freed a motor for the rest of the robot.",
+    src: "/worlds/turret.webp",
+    w: 402,
+    h: 495
+  },
+  {
+    name: "Storage and transfer",
+    detail:
+      "One belted path: four inner rollers at a constant 8 mm of compression and four layers of gecko wheels hand each artifact to the shooter the same way every cycle.",
+    src: "/worlds/inner-rollers.webp",
+    w: 513,
+    h: 214
+  },
+  {
+    name: "Vectoring intake",
+    detail:
+      "Right-biased vectoring wheels and a shallow compliant ramp, with dead wheels at each end that let artifacts go while the intake keeps running.",
+    src: "/worlds/intake-front.webp",
+    w: 440,
+    h: 260
+  },
+  {
+    name: "FEA-optimized chassis",
+    detail:
+      "15.2″ × 14.5″, pocketed wherever finite element analysis showed material doing nothing, with the battery and four motors low in the base.",
+    src: "/worlds/drivetrain.webp",
+    w: 304,
+    h: 265
+  }
 ]
 
 const subteams: {
@@ -166,23 +211,33 @@ export default function HomePage() {
   return (
     <main>
       {/* ---------------------------------------------------------- Hero */}
-      <HeroExplode>
-        <p className="eyebrow">FTC Team 8569 · NCSSM, Durham NC</p>
-        <PageTitle>RoboKnights</PageTitle>
-        <p className="subhead">
-          Eighteen students at NCSSM designing, machining and coding a
-          competition robot from scratch.
-        </p>
-        <div className="actions actions--left">
-          <Link className="btn" href="/robot">
-            See the robot
-          </Link>
-          <MoreLink href="/season">Follow the season</MoreLink>
-        </div>
-        <div className="hero-stats">
-          <Stats items={heroStats} />
-        </div>
-      </HeroExplode>
+      <CadHero
+        head={
+          <>
+            <p className="eyebrow">FTC Team 8569 · NCSSM, Durham NC</p>
+            <PageTitle>RoboKnights</PageTitle>
+            <p className="subhead">
+              Eighteen students at NCSSM designing, machining and coding a
+              competition robot from scratch. This is our Worlds robot. Drag it
+              around.
+            </p>
+          </>
+        }
+        foot={
+          <>
+            <div className="actions">
+              <Link className="btn" href="/robot">
+                See the robot
+              </Link>
+              <MoreLink href="/season">Follow the season</MoreLink>
+            </div>
+            <Stats items={heroStats} />
+          </>
+        }
+      />
+
+      {/* ------------------------------------------------ Inside the robot */}
+      <PartsReveal parts={parts} />
 
       <div className="perf-band" aria-hidden="true" />
 

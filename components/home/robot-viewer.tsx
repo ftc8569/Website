@@ -199,7 +199,7 @@ export default function RobotViewer({
         fill.position.set(-2.8, 0.7, 1.9)
         scene.add(fill)
 
-        const rim = new THREE.DirectionalLight(0xff2b87, 0.95)
+        const rim = new THREE.DirectionalLight(0xdfe8ff, 0.7)
         rim.position.set(-2.2, 1.6, -3.2)
         scene.add(rim)
 
@@ -434,6 +434,21 @@ export default function RobotViewer({
     }
   }, [spin])
 
+  // Trackpad pinch (and Ctrl or Cmd + wheel) zooms the model. A plain wheel
+  // still scrolls the page, so the hero never traps scrolling.
+  useEffect(() => {
+    const node = mount.current
+    if (!node) return
+    const onWheel = (event: WheelEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || !viewerControls.current) return
+      event.preventDefault()
+      setTouched(true)
+      viewerControls.current.zoom(-event.deltaY * 0.01)
+    }
+    node.addEventListener("wheel", onWheel, { passive: false })
+    return () => node.removeEventListener("wheel", onWheel)
+  }, [])
+
   const pinchSpan = () => {
     const [a, b] = [...pointers.current.values()]
     return Math.hypot(a.x - b.x, a.y - b.y)
@@ -553,7 +568,7 @@ export default function RobotViewer({
           height={1600}
           loading="eager"
           fetchPriority="high"
-          sizes="(max-width: 960px) 100vw, 900px"
+          sizes="(max-width: 834px) 92vw, 900px"
         />
         <div
           className="robot3d-stage"
@@ -584,7 +599,7 @@ export default function RobotViewer({
             data-hidden={touched || undefined}
             aria-hidden="true"
           >
-            Drag to rotate
+            Drag to rotate · pinch or +/− to zoom
           </span>
           <div className="robot3d-zoom">
             <button
@@ -606,6 +621,16 @@ export default function RobotViewer({
               }}
             >
               −
+            </button>
+            <button
+              type="button"
+              aria-label="Reset view"
+              onClick={() => {
+                setTouched(true)
+                viewerControls.current?.reset()
+              }}
+            >
+              ↺
             </button>
           </div>
         </>

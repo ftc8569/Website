@@ -7,8 +7,8 @@
   cursor: grabbing;
 }
 .robot3d-stage:focus-visible {
-  outline: 2px solid var(--pink, #ff2b87);
-  outline-offset: -6px;
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: -2px;
 }
 .robot3d-interface {
   position: relative;

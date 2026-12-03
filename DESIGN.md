@@ -98,9 +98,14 @@ without JS.
   scroll sweep catches anything a fast scroll skipped.
 - Numbers are plain text. No rolling digits, no split-line headline reveals,
   no self-drawing diagrams.
-- Home hero: one full screen held in place (CSS sticky) for 120vh while the
-  Worlds robot turns and its subsystem CAD renders fly out and back. The GLB
-  is a single mesh, so the explode uses renders.
+- Home hero: the Worlds robot as a live 3D model in the middle of the first
+  screen. Drag to turn, pinch, Ctrl/Cmd + scroll or the buttons to zoom,
+  Shift-drag to move, reset button or double-click to recenter. On phones a
+  vertical swipe still scrolls the page; a sideways drag turns the model.
+  three.js and the 1.6 MB model load only after the first interaction.
+- "Inside the robot": a stage held in place (CSS sticky) while each Worlds
+  subsystem render pops up in the middle, one at a time, with its name and
+  what it does. Under reduced motion it is a plain grid.
 - Home gallery pins and scrolls sideways (desktop) with a caption under every
   photo; a swipe row on phones.
 - Parallax photos, slow zoom on the featured blog image, code lines

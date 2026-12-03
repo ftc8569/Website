@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
-import { ReCaptchaProvider } from "next-recaptcha-v3"
 import type { ReactNode } from "react"
 import DevTools from "@/components/site/dev-tools"
 import "./globals.css"
-import "katex/dist/katex.min.css"
+import "./mobile-fixes.css"
 
 // SF Pro is used where the OS provides it; Inter is the fallback elsewhere.
 const inter = Inter({
@@ -22,7 +21,10 @@ export const metadata: Metadata = {
   },
   description:
     "FTC Team 8569 at the North Carolina School of Science and Mathematics in Durham. Eighteen students designing, machining and coding a competition robot.",
-  icons: { icon: "/favicon.png" },
+  icons: {
+    icon: [{ url: "/icon-48.png", sizes: "48x48", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }]
+  },
   openGraph: {
     siteName: "RoboKnights 8569",
     type: "website",
@@ -43,18 +45,11 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
       <body>
         <DevTools />
-        {siteKey ? (
-          <ReCaptchaProvider reCaptchaKey={siteKey}>
-            {children}
-          </ReCaptchaProvider>
-        ) : (
-          children
-        )}
+        {children}
       </body>
     </html>
   )

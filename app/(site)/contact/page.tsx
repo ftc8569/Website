@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 
 import ContactForm from "@/components/site/contact-form"
+import ContactFormProvider from "@/components/site/contact-form-provider"
 import { PageHead } from "@/components/site/ui"
 
 export const metadata: Metadata = {
@@ -65,7 +66,9 @@ export default function ContactPage() {
               <p className="body" style={{ marginTop: 8, marginBottom: 32 }}>
                 It goes straight to the team inbox. We reply within a few days.
               </p>
-              <ContactForm />
+              <ContactFormProvider>
+                <ContactForm />
+              </ContactFormProvider>
             </div>
           </div>
         </div>

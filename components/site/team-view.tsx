@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import type { CSSProperties } from "react"
 
 import Roster, { type TeamData } from "@/components/home/roster"
 import {
@@ -43,26 +44,44 @@ function Logo({
   )
 }
 
+/* Per-photo crop for the square frame; the default suits most headshots. */
+const MENTOR_FOCUS: Record<string, CSSProperties> = {
+  // Zoomed in a little to crop out a name tag in the corner.
+  "/team/mentors/beren.jpg": {
+    objectPosition: "60% 30%",
+    transform: "scale(1.3)",
+    transformOrigin: "65% 25%"
+  },
+  "/team/mentors/joseph.jpg": { objectPosition: "50% 20%" }
+}
+
+/*
+ * Mentor photos are 320px files, so mentor cards are smaller than student
+ * cards (six to a row on desktop) and the photos never get blown up.
+ */
 function MentorCard({ mentor, lead }: { mentor: Mentor; lead?: boolean }) {
   return (
-    <figure className="person">
+    <figure className="person person--mentor">
       <div className="media media--square">
         {mentor.src ? (
           <Image
             src={mentor.src}
             alt={mentor.name}
             fill
-            sizes="(max-width: 734px) 50vw, 280px"
-            style={{ objectPosition: "50% 35%" }}
+            sizes="(max-width: 734px) 30vw, 180px"
+            style={MENTOR_FOCUS[mentor.src] ?? { objectPosition: "50% 35%" }}
           />
         ) : (
           <Silhouette />
         )}
       </div>
       <figcaption>
-        {lead && <span className="chip chip--accent">Lead mentor</span>}
         <p className="person-name">{mentor.name}</p>
-        {mentor.org && <p className="person-role">{mentor.org}</p>}
+        <p className="person-role">
+          {lead && <span className="person-lead">Lead mentor</span>}
+          {lead && mentor.org ? " · " : ""}
+          {mentor.org}
+        </p>
       </figcaption>
     </figure>
   )
@@ -121,7 +140,7 @@ export default function TeamView({ team }: { team: TeamData }) {
             title="Mentors"
             sub="Engineers, NCSSM staff and FIRST alumni who work with us through the season."
           />
-          <div className="grid grid--4 roster-grid" data-reveal>
+          <div className="mentor-grid" data-reveal>
             {leadMentors.map((mentor) => (
               <MentorCard key={mentor.name} mentor={mentor} lead />
             ))}

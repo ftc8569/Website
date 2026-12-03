@@ -53,7 +53,7 @@ export default function SiteNavigation() {
       <nav className="nav" aria-label="Primary">
         <div className="wrap--media nav-inner">
           <Link className="nav-brand" href="/" onClick={close}>
-            <Image src="/assets/logo.png" alt="" width={24} height={24} />
+            <Image src="/assets/logo.png" alt="" width={19} height={24} />
             RoboKnights <span>8569</span>
           </Link>
           <ul className="nav-links">
